@@ -1,0 +1,22 @@
+﻿{
+  "name": "aivoicedb-mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency stdio-to-HTTP MCP bridge for AIVoiceDB (independent ElevenLabs voice casting directory and Dec 31 migration scanner)",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "aivoicedb-mcp-server": "./src/index.mjs"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test test/bridge.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aivoicedb/mcp-server.git"
+  },
+  "homepage": "https://aivoicedb.com/mcp"
+}
