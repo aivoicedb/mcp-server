@@ -1,7 +1,7 @@
 ﻿{
   "name": "aivoicedb-mcp-server",
-  "version": "1.0.0",
-  "description": "Zero-dependency stdio-to-HTTP MCP bridge for AIVoiceDB (independent ElevenLabs voice casting directory and Dec 31 migration scanner)",
+  "version": "2.0.0",
+  "description": "Standalone offline Model Context Protocol (MCP) server for ElevenLabs voice casting, measured WPM pacing, and December 31, 2026 Default Voice ID migration scanning.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node src/index.mjs",
-    "test": "node --test test/bridge.test.mjs"
+    "test": "node --test test/server.test.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

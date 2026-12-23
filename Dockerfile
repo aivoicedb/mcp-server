@@ -2,7 +2,8 @@
 
 WORKDIR /app
 COPY package.json ./
-COPY src/index.mjs ./src/index.mjs
+COPY data ./data
+COPY src ./src
 
 USER node
 ENTRYPOINT ["node", "/app/src/index.mjs"]

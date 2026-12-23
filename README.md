@@ -1,39 +1,88 @@
 ﻿# AIVoiceDB MCP Server
 
-Thin, zero-dependency stdio-to-HTTP Model Context Protocol (MCP) bridge for [AIVoiceDB](https://aivoicedb.com/mcp), an independent ElevenLabs voice casting directory, measured WPM pacing calculator, and December 31, 2026 retiring Default Voice ID migration scanner (not affiliated with, sponsored by, endorsed by, or operated by ElevenLabs).
+A standalone, zero-dependency, offline-capable Model Context Protocol (MCP) server for ElevenLabs voice casting, measured words-per-minute (WPM) script timing, and December 31, 2026 retiring Default Voice ID migration scanning.
 
-If your client supports Streamable HTTP MCP directly, connect directly to `https://aivoicedb.com/mcp` with zero API keys. Use this Docker/stdio bridge when your client or directory requires a local stdio MCP server.
+All 7 read-only tools, 2 MCP resources, and the full bundled dataset (17 audited Voice Library voices plus 53 retiring Default and legacy routed ElevenLabs voice IDs) run completely locally inside Node.js or Docker with zero network calls and zero API keys.
 
-## Available Tools (7 Read-Only Tools, Zero Auth)
+> **Independence & Disclosure:** AIVoiceDB is an independent resource and is not affiliated with, sponsored by, endorsed by, or operated by ElevenLabs. AIVoiceDB creates and promotes some catalog voices and may earn rewards when you use those voices. The companion web directory and reference pages are published at [aivoicedb.com](https://aivoicedb.com).
 
-- `plan_voice_integration` - Full voice-agent integration planning and voice recommendations
-- `match_voices` - Match voices by use case, tone, pacing, and platform constraints
-- `browse_voices` - Browse catalog voices with measured WPM and audio metadata
-- `get_voice` - Retrieve detailed profile and integration parameters for a specific voice
-- `check_deprecated_voice_ids` - Scan voice IDs or config snippets for retiring December 31, 2026 ElevenLabs Default Voice IDs
-- `get_dec31_replacement` - Map any retiring ElevenLabs Default Voice ID to official Infinity replacements and audited alternatives
-- `estimate_script_duration` - Estimate spoken duration from measured voice WPM pacing
+## Bundled Local Dataset (`data/catalog.json`)
+
+- **17 audited Voice Library profiles:** exact 20-character ElevenLabs voice IDs, measured WPM (125-215 WPM), vocal notes, recommended settings, and `best_for` / `skip_for` casting notes.
+- **53 retiring and legacy ElevenLabs voice IDs:**
+  - All 19 Default Voice IDs retiring on December 31, 2026 mapped to ElevenLabs' official Infinity replacement IDs.
+  - Default Adam (`pNInz6obpgDQGcFmaJgB`) and Default Bella (`hpp4J3VqNfWAUOO0d1Us`), flagged for manual review because ElevenLabs' replacement table omits them.
+  - 32 older legacy premade voice IDs (such as Rachel, Josh, Antoni, Domi, Elli, Arnold, Sam) with their observed API routing metadata.
+
+## Local Tools (7 Read-Only Tools, Zero Network Required)
+
+| Tool | What it executes locally |
+| :--- | :--- |
+| `plan_voice_integration` | Generates Vapi and n8n guarded JSON patches or Retell workspace lookup steps for a source voice ID, catalog slug, or use case. |
+| `match_voices` | Scores and ranks bundled voices by use case, tone, gender, accent, quality tier, and WPM bounds. |
+| `browse_voices` | Lists and filters all 17 bundled voices by category, quality tier, or sort order. |
+| `get_voice` | Returns full casting specs, measured WPM, tradeoffs, settings, and a Python SDK snippet for a slug or 20-character voice ID. |
+| `check_deprecated_voice_ids` | Scans pasted code, JSON workflows, or voice IDs locally against all 53 retiring/legacy IDs, returning line numbers and auto-patching only the 19 retiring Defaults. |
+| `get_dec31_replacement` | Looks up the official Infinity replacement, observed legacy route, or audited alternatives for any retiring Default or legacy voice name/ID. |
+| `estimate_script_duration` | Calculates spoken duration and character count across all 17 bundled voices using measured WPM, ranked against an optional `target_seconds`. |
+
+## Bundled MCP Resources
+
+- `aivoicedb://voices` - Full 17-voice catalog JSON
+- `aivoicedb://dec-31` - 19-voice December 31, 2026 Default Voice retirement map JSON
 
 ## Quick Start
 
-### Streamable HTTP (Recommended, Zero Install)
+### Run Locally with Node.js (Node 20+)
 
 ```bash
-claude mcp add --transport http aivoicedb https://aivoicedb.com/mcp
+git clone https://github.com/aivoicedb/mcp-server.git
+cd mcp-server
+npm test
+npm start
 ```
 
-### Docker (stdio)
+### Run Offline in Docker (`--network none`)
 
 ```bash
 docker build -t aivoicedb-mcp-server .
-docker run -i --rm aivoicedb-mcp-server
+docker run --network none -i --rm aivoicedb-mcp-server
 ```
 
-### Node.js (stdio, Node 20+)
+### MCP Client Configuration (Claude Desktop / Cursor / Claude Code)
 
-```bash
-node src/index.mjs
+```json
+{
+  "mcpServers": {
+    "aivoicedb": {
+      "command": "node",
+      "args": ["/path/to/mcp-server/src/index.mjs"]
+    }
+  }
+}
 ```
+
+Or using Docker with network access disabled:
+
+```json
+{
+  "mcpServers": {
+    "aivoicedb": {
+      "command": "docker",
+      "args": ["run", "--network", "none", "-i", "--rm", "aivoicedb-mcp-server"]
+    }
+  }
+}
+```
+
+## Architecture
+
+- `data/catalog.json` - Bundled public voice catalog and 53-ID Dec 31 migration dataset
+- `src/data.mjs` - Synchronous local dataset loader and lookup maps
+- `src/scanner.mjs` - Offline regex voice-ID scanner and weighted casting matcher
+- `src/planner.mjs` - Offline Vapi, Retell, and n8n migration/config planner
+- `src/server.mjs` - Standalone JSON-RPC 2.0 MCP tool and resource dispatcher
+- `src/index.mjs` - Stdio transport entrypoint
 
 ## License
 

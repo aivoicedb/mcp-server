@@ -1,0 +1,204 @@
+import {
+  VOICES,
+  VOICE_BY_SLUG,
+  RETIRING_VOICES,
+  LEGACY_PREMADE_VOICES,
+  LEGACY_ROUTES,
+  legacyPath,
+  plainName,
+} from './data.mjs';
+
+export function scanTextForDeprecatedVoiceIds(input) {
+  const voicePattern = (id) => new RegExp('(?<![A-Za-z0-9_])' + id + '(?![A-Za-z0-9_])', 'g');
+  const lines = input.split(/\r?\n/);
+  const hits = [];
+  let patchedText = input;
+
+  for (const r of RETIRING_VOICES) {
+    if (!input.includes(r.voiceId)) continue;
+    const hitLines = [];
+    let count = 0;
+    lines.forEach((line, idx) => {
+      const matches = line.match(voicePattern(r.voiceId));
+      if (matches) {
+        hitLines.push(idx + 1);
+        count += matches.length;
+      }
+    });
+    if (!count) continue;
+    patchedText = patchedText.replace(voicePattern(r.voiceId), r.infinity.voiceId);
+    hits.push({
+      voiceId: r.voiceId,
+      name: r.name,
+      severity: 'critical_dec31',
+      cutoffDate: r.cutoffDate,
+      lines: hitLines,
+      occurrences: count,
+      officialReplacementName: r.infinity.name,
+      officialReplacementId: r.infinity.voiceId,
+      replaceGuidePath: `/replace/${r.slug}`,
+      upgrades: r.recommendedUpgradeSlugs
+        .map((s) => VOICE_BY_SLUG.get(s))
+        .filter(Boolean)
+        .map((v) => ({
+          slug: v.slug,
+          shortName: v.shortName,
+          voiceId: v.voiceId,
+          measuredWpm: v.measuredWpm,
+          qualityTier: v.qualityTier,
+          primaryUseCase: v.primaryUseCase,
+          shareUrl: v.shareUrl,
+        })),
+    });
+  }
+
+  for (const leg of LEGACY_PREMADE_VOICES) {
+    if (!input.includes(leg.voiceId)) continue;
+    const hitLines = [];
+    let count = 0;
+    lines.forEach((line, idx) => {
+      const matches = line.match(voicePattern(leg.voiceId));
+      if (matches) {
+        hitLines.push(idx + 1);
+        count += matches.length;
+      }
+    });
+    if (!count) continue;
+    hits.push({
+      voiceId: leg.voiceId,
+      name: leg.name,
+      severity: 'legacy_premade',
+      cutoffDate:
+        leg.status === 'default_unlisted'
+          ? '2026-12-31 (Default voice, no listed replacement)'
+          : `Already removed. The API returns ${leg.routesTo}.`,
+      lines: hitLines,
+      occurrences: count,
+      suggestedAlternativeName: leg.suggestedInfinityName,
+      suggestedAlternativeId: leg.suggestedInfinityId,
+      suggestedAlternativeUnconfirmed: leg.status === 'default_unlisted',
+      replaceGuidePath: legacyPath(plainName(leg.name)) ?? '/legacy-voices',
+      upgrades: leg.upgradeSlugs
+        .map((s) => VOICE_BY_SLUG.get(s))
+        .filter(Boolean)
+        .map((v) => ({
+          slug: v.slug,
+          shortName: v.shortName,
+          voiceId: v.voiceId,
+          measuredWpm: v.measuredWpm,
+          qualityTier: v.qualityTier,
+          primaryUseCase: v.primaryUseCase,
+          shareUrl: v.shareUrl,
+        })),
+    });
+  }
+
+  for (const r of LEGACY_ROUTES) {
+    if (!input.includes(r.voiceId) || LEGACY_PREMADE_VOICES.some((leg) => leg.voiceId === r.voiceId)) continue;
+    const hitLines = [];
+    let count = 0;
+    lines.forEach((line, idx) => {
+      const matches = line.match(voicePattern(r.voiceId));
+      if (matches) {
+        hitLines.push(idx + 1);
+        count += matches.length;
+      }
+    });
+    if (!count) continue;
+    hits.push({
+      voiceId: r.voiceId,
+      name: r.name,
+      severity: 'legacy_premade',
+      cutoffDate: `Already removed. The API returns ${r.routesTo}.`,
+      lines: hitLines,
+      occurrences: count,
+      ...(r.routesToId ? { suggestedAlternativeName: r.routesTo, suggestedAlternativeId: r.routesToId } : {}),
+      replaceGuidePath: '/legacy-voices#' + r.name.toLowerCase(),
+      upgrades: [],
+    });
+  }
+
+  return {
+    totalMatches: hits.reduce((sum, h) => sum + h.occurrences, 0),
+    uniqueDeprecatedIds: hits.length,
+    hits,
+    patchedText,
+  };
+}
+
+export function matchVoices(query) {
+  const qText = `${query.useCase ?? ''} ${query.tone ?? ''}`.toLowerCase().trim();
+  const tokens = [
+    ...new Set(
+      qText
+        .split(/[^a-z0-9]+/)
+        .filter((t) => t.length >= 2 && !/^(the|for|best|voice|voices|id|ids|elevenlabs|11labs|what|is|my|an|to)$/.test(t))
+    ),
+  ];
+
+  const scored = VOICES.map((v, idx) => {
+    let score = (VOICES.length - idx) * 0.4;
+    if (query.gender && v.gender !== query.gender.toLowerCase()) score -= 60;
+    if (query.quality && v.qualityTier !== query.quality) score -= 25;
+    if (query.accent && !v.accent.toLowerCase().includes(query.accent.toLowerCase())) score -= 35;
+    if (query.minWpm && v.measuredWpm < query.minWpm) score -= 20;
+    if (query.maxWpm && v.measuredWpm > query.maxWpm) score -= 20;
+
+    const haystack = [
+      v.shortName,
+      v.fullName,
+      v.primaryUseCase,
+      v.headline,
+      v.editorialSummary,
+      v.accent,
+      ...v.styleTags,
+      ...v.categories,
+      ...v.bestFor,
+    ]
+      .join(' ')
+      .toLowerCase();
+
+    for (const tok of tokens) {
+      if (v.categories.some((c) => c.includes(tok) || tok.includes(c))) score += 28;
+      if (v.styleTags.some((s) => s.includes(tok) || tok.includes(s))) score += 22;
+      if (haystack.includes(tok)) score += 12;
+    }
+
+    if (/\bstory\s?time\b/.test(qText) && /\bstorytime\b/i.test(v.primaryUseCase)) score += 40;
+    if (/\b(short|shorts|tiktok|reel|reels|viral|hook)\b/.test(qText)) {
+      if (v.slug === 'tim-hook') score += 45;
+      if (v.slug === 'marcus' || v.slug === 'miles') score += 25;
+    }
+    if (/\b(vapi|retell|twilio|livekit|pipecat|support|service|customer|receptionist|helpdesk|callcenter|agent|phone|ivr|call|ghl)\b/.test(qText)) {
+      if (v.slug === 'joseph') score += 62;
+      if (v.slug === 'marcus' || v.slug === 'logan' || v.slug === 'noah') score += 24;
+    }
+    if (/\b(explainer|news|tech|saas|commercial|faceless)\b/.test(qText) || (tokens.includes('youtube') && !/\bshorts?\b/.test(qText))) {
+      if (v.slug === 'marcus') score += 42;
+      if (v.slug === 'tim-hook' || v.slug === 'don') score += 24;
+    }
+    if (/\b(nerd|cartoon|comedy|funny|animation|meme|game|gaming)\b/.test(qText)) {
+      if (v.slug === 'nathan') score += 48;
+      if (v.slug === 'nolan') score += 32;
+      if (v.slug === 'revenant') score += 18;
+    }
+    if (/\b(southern|country|western|texas|americana|mentor|wise|bill|roger)\b/.test(qText)) {
+      if (v.slug === 'colby') score += 50;
+      if (v.slug === 'wesley') score += 32;
+    }
+    if (/\b(dark|crime|true|mystery|thriller|horror|noir|brian|deep)\b/.test(qText)) {
+      if (v.slug === 'jake') score += 46;
+      if (v.slug === 'dean') score += 34;
+      if (v.slug === 'colby' || v.slug === 'revenant') score += 20;
+    }
+    if (/\b(asmr|whisper|sleep|meditation|calm|female)\b/.test(qText)) {
+      if (v.slug === 'summer') score += 55;
+    }
+
+    return { voice: v, score };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  const limit = Math.min(Math.max(query.limit ?? 5, 1), VOICES.length);
+  return scored.slice(0, limit).map((s) => s.voice);
+}
