@@ -12,7 +12,8 @@ export const LEGACY_PAGE_SLUGS = new Set(catalog.legacyPageSlugs);
 
 export const VOICE_BY_SLUG = new Map(VOICES.map((v) => [v.slug, v]));
 export const VOICE_BY_ID = new Map(VOICES.map((v) => [v.voiceId, v]));
-export const RETIRING_BY_ID = new Map(RETIRING_VOICES.map((v) => [v.voiceId, v]));
+export const RETIRING_BY_ID = new Map(RETIRING_VOICES.flatMap((v) =>
+  [v.voiceId, v.infinity.deadTableId].filter(Boolean).map((id) => [id, v])));
 export const LEGACY_ROUTE_BY_ID = new Map(LEGACY_ROUTES.map((v) => [v.voiceId, v]));
 
 const SPECIAL_LEGACY_PATHS = {

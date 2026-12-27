@@ -29,6 +29,18 @@ function runStdioSession(messages) {
   });
 }
 
+test('Callum uses the ID that works, and the dead ID from the ElevenLabs table is caught', async () => {
+  const dead = 'fs2OqxduwXgp9foh2xjK', works = '5OSluWlAJntR1KG2pWaB';
+  const call = async (name, args) => JSON.parse((await handleJsonRpcMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).result.content[0].text);
+  const scan = await call('check_deprecated_voice_ids', { text: `voice_id="${dead}"` });
+  assert.equal(scan.patchedText, `voice_id="${works}"`);
+  const found = await call('get_dec31_replacement', { name_or_id: dead });
+  assert.equal(found.official_infinity_replacement.voice_id, works);
+  assert.equal(found.retiring_voice.queried_id_status, 'voice_not_found');
+  const plan = await call('plan_voice_integration', { platform: 'vapi', source_id: dead });
+  assert.deepEqual([plan.status, plan.candidates[0].kind, plan.candidates[0].voice_id], ['broken_replacement_id', 'library_replacement', works]);
+});
+
 test('bundled dataset contains 17 catalog voices and 53 unique migration/legacy IDs with only public fields', () => {
   const allowedKeys = new Set([
     'slug', 'shortName', 'fullName', 'voiceId', 'shareUrl', 'previewDurationSec', 'previewTranscript',

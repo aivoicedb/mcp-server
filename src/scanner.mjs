@@ -14,28 +14,34 @@ export function scanTextForDeprecatedVoiceIds(input) {
   const hits = [];
   let patchedText = input;
 
-  for (const r of RETIRING_VOICES) {
-    if (!input.includes(r.voiceId)) continue;
+  // An ID copied from ElevenLabs' own table can be dead too, so scan for it as well.
+  const retiring = RETIRING_VOICES.flatMap((r) => [
+    { r, voiceId: r.voiceId, name: r.name, cutoffDate: r.cutoffDate },
+    ...(r.infinity.deadTableId ? [{ r, voiceId: r.infinity.deadTableId, name: `${r.name} replacement`, cutoffDate: 'Does not work now. The API returns voice_not_found.' }] : []),
+  ]);
+  for (const { r, voiceId, name, cutoffDate } of retiring) {
+    if (!input.includes(voiceId)) continue;
     const hitLines = [];
     let count = 0;
     lines.forEach((line, idx) => {
-      const matches = line.match(voicePattern(r.voiceId));
+      const matches = line.match(voicePattern(voiceId));
       if (matches) {
         hitLines.push(idx + 1);
         count += matches.length;
       }
     });
     if (!count) continue;
-    patchedText = patchedText.replace(voicePattern(r.voiceId), r.infinity.voiceId);
+    patchedText = patchedText.replace(voicePattern(voiceId), r.infinity.voiceId);
     hits.push({
-      voiceId: r.voiceId,
-      name: r.name,
+      voiceId,
+      name,
       severity: 'critical_dec31',
-      cutoffDate: r.cutoffDate,
+      cutoffDate,
       lines: hitLines,
       occurrences: count,
       officialReplacementName: r.infinity.name,
       officialReplacementId: r.infinity.voiceId,
+      ...(r.infinity.idNote ? { replacementNote: r.infinity.idNote } : {}),
       replaceGuidePath: `/replace/${r.slug}`,
       upgrades: r.recommendedUpgradeSlugs
         .map((s) => VOICE_BY_SLUG.get(s))

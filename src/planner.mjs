@@ -148,14 +148,16 @@ export function planVoice(input) {
     const retiring = RETIRING_BY_ID.get(source);
     if (retiring) {
       const first = retiring.infinity;
-      const choices = [{ kind: 'official_replacement', name: first.name, voice_id: first.voiceId, share_url: first.shareUrl }];
+      const choices = [{ kind: first.deadTableId ? 'library_replacement' : 'official_replacement', name: first.name, voice_id: first.voiceId, share_url: first.shareUrl }];
       for (const s of retiring.recommendedUpgradeSlugs) {
         const v = VOICE_BY_SLUG.get(s);
         if (v) choices.push(creator(v));
       }
       return {
-        ...respond('retiring_default', choices, source),
-        cutoff_date: retiring.cutoffDate,
+        ...(source === first.deadTableId
+          ? respond('broken_replacement_id', choices, source)
+          : { ...respond('retiring_default', choices, source), cutoff_date: retiring.cutoffDate }),
+        ...(first.idNote ? { id_note: first.idNote } : {}),
         source_id: source,
         guide: META.url + '/replace/' + retiring.slug,
         fit_note: retiring.honestFitNote,

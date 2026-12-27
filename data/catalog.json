@@ -1141,12 +1141,14 @@
       ],
       "infinity": {
         "name": "Callum - Husky Trickster",
-        "voiceId": "fs2OqxduwXgp9foh2xjK",
-        "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=fs2OqxduwXgp9foh2xjK",
+        "voiceId": "5OSluWlAJntR1KG2pWaB",
+        "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=5OSluWlAJntR1KG2pWaB",
+        "deadTableId": "fs2OqxduwXgp9foh2xjK",
+        "idNote": "The ID in ElevenLabs' replacement table, fs2OqxduwXgp9foh2xjK, returns voice_not_found. Developers who tested both report that 5OSluWlAJntR1KG2pWaB works. It is the Voice Library voice with the same name, from a different publisher. Listen before you switch.",
         "previewAudio": null,
         "accent": "American",
         "gender": "Male",
-        "description": "ElevenLabs official Infinity replacement mapping for legacy default Callum (verify availability in Voice Library).",
+        "description": "Voice Library voice with the name ElevenLabs lists as the replacement for Callum. The ID in its table (fs2OqxduwXgp9foh2xjK) returns voice_not_found.",
         "addsCount": null
       },
       "recommendedUpgradeSlugs": [
@@ -1154,7 +1156,7 @@
         "dean",
         "jake"
       ],
-      "migrationNotes": "Legacy Callum (N2lVS1w4EtoT3dr4eOWO) retires Dec 31, 2026. Note that ElevenLabs Infinity catalog updates occasionally rename/rotate Callum-family entries, so verify IDs in your workspace before deploying.",
+      "migrationNotes": "Legacy Callum (N2lVS1w4EtoT3dr4eOWO) retires Dec 31, 2026. The replacement ID in ElevenLabs' table returns voice_not_found, so use the Voice Library ID shown here.",
       "honestFitNote": "For raspy, gritty dark narration, Dean (157 WPM) is the closest tonal match; for smooth cinematic dark suspense, pick Jake; for expressive edgy comedy characters, audition Nathan."
     },
     {

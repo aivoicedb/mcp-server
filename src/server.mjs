@@ -74,7 +74,7 @@ export const TOOLS = [
   {
     name: 'check_deprecated_voice_ids',
     description:
-      'Local offline scan against the bundled 53-ID dataset: 19 ElevenLabs Default Voice IDs retiring on December 31, 2026, plus Adam, Bella, and 32 legacy routed IDs. Returns line numbers and patches only retiring defaults; older IDs stay unchanged with optional casting suggestions. Voice Library API access requires a paid ElevenLabs plan.',
+      'Local offline scan against the bundled 54-ID dataset: 19 ElevenLabs Default Voice IDs retiring on December 31, 2026, the broken Callum replacement ID from the ElevenLabs table, plus Adam, Bella, and 32 legacy routed IDs. Returns line numbers and patches only those; older IDs stay unchanged with optional casting suggestions. Voice Library API access requires a paid ElevenLabs plan.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -86,7 +86,7 @@ export const TOOLS = [
   {
     name: 'get_dec31_replacement',
     description:
-      'Look up a Default or legacy ElevenLabs voice replacement locally by name or exact ID. 19 retiring Default voices have an official Infinity replacement. Adam and Bella are Default voices with no listed replacement. 32 older voices (Rachel, Josh, Antoni, and others) return the voice the API now serves. Voice Library API use requires a paid plan.',
+      'Look up a Default or legacy ElevenLabs voice replacement locally by name or exact ID. 19 retiring Default voices have a replacement. For Callum, the ID in the ElevenLabs table is broken, so this returns the Voice Library voice with the same name. Adam and Bella are Default voices with no listed replacement. 32 older voices (Rachel, Josh, Antoni, and others) return the voice the API now serves. Voice Library API use requires a paid plan.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -221,13 +221,14 @@ export function executeTool(name, args = {}) {
       .trim();
     const ql = q.toLowerCase();
 
-    const r = RETIRING_VOICES.find((x) => x.slug === ql || x.name.toLowerCase() === ql || x.voiceId === q);
+    const r = RETIRING_VOICES.find((x) => x.slug === ql || x.name.toLowerCase() === ql || x.voiceId === q || x.infinity.deadTableId === q);
     if (r) {
       return {
         retiring_voice: {
           name: r.name,
           old_voice_id: r.voiceId,
           cutoff_date: r.cutoffDate,
+          ...(q === r.infinity.deadTableId ? { queried_id_status: 'voice_not_found' } : {}),
           accent: r.accent,
           gender: r.gender,
           original_vibe: r.originalVibe,
@@ -238,6 +239,7 @@ export function executeTool(name, args = {}) {
           name: r.infinity.name,
           voice_id: r.infinity.voiceId,
           share_url: r.infinity.shareUrl,
+          ...(r.infinity.idNote ? { id_note: r.infinity.idNote } : {}),
         },
         curated_paid_library_upgrades: r.recommendedUpgradeSlugs
           .map((s) => VOICE_BY_SLUG.get(s))
