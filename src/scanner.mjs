@@ -177,7 +177,7 @@ export function matchVoices(query) {
     }
     if (/\b(vapi|retell|twilio|livekit|pipecat|support|service|customer|receptionist|helpdesk|callcenter|agent|phone|ivr|call|ghl)\b/.test(qText)) {
       if (v.slug === 'joseph') score += 62;
-      if (v.slug === 'marcus' || v.slug === 'logan' || v.slug === 'noah') score += 24;
+      if (v.slug === 'marcus' || v.slug === 'logan') score += 24;
     }
     if (/\b(explainer|news|tech|saas|commercial|faceless)\b/.test(qText) || (tokens.includes('youtube') && !/\bshorts?\b/.test(qText))) {
       if (v.slug === 'marcus') score += 42;

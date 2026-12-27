@@ -41,14 +41,14 @@ test('Callum uses the ID that works, and the dead ID from the ElevenLabs table i
   assert.deepEqual([plan.status, plan.candidates[0].kind, plan.candidates[0].voice_id], ['broken_replacement_id', 'library_replacement', works]);
 });
 
-test('bundled dataset contains 17 catalog voices and 53 unique migration/legacy IDs with only public fields', () => {
+test('bundled dataset contains 16 catalog voices and 53 unique migration/legacy IDs with only public fields', () => {
   const allowedKeys = new Set([
     'slug', 'shortName', 'fullName', 'voiceId', 'shareUrl', 'previewDurationSec', 'previewTranscript',
     'measuredWpm', 'qualityTier', 'accent', 'gender', 'age', 'primaryUseCase', 'styleTags', 'categories',
     'addsCount', 'chars1y', 'noticePeriodDays', 'headline', 'editorialSummary', 'vocalNotes', 'bestFor',
     'skipFor', 'recommendedSettings',
   ]);
-  assert.equal(VOICES.length, 17);
+  assert.equal(VOICES.length, 16);
   assert.equal(RETIRING_VOICES.length, 19);
   for (const v of VOICES) {
     for (const k of Object.keys(v)) {
@@ -218,7 +218,7 @@ test('all 7 tools and both resources execute 100% offline with globalThis.fetch 
       method: 'resources/read',
       params: { uri: 'aivoicedb://voices' },
     });
-    assert.equal(JSON.parse(rVoices.result.contents[0].text).length, 17);
+    assert.equal(JSON.parse(rVoices.result.contents[0].text).length, 16);
 
     const rDec31 = handleJsonRpcMessage({
       jsonrpc: '2.0',

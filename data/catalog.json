@@ -659,54 +659,6 @@
       }
     },
     {
-      "slug": "noah",
-      "shortName": "Noah",
-      "fullName": "Noah - Relaxed, Natural and Clear",
-      "voiceId": "eZm9vdjYgL9PZKtf7XMM",
-      "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=eZm9vdjYgL9PZKtf7XMM",
-      "previewDurationSec": 6.77,
-      "previewTranscript": "All right, let's just talk for a minute. Uh, nothing crazy, just a chill, honest conversation about whatever's on your mind.",
-      "measuredWpm": 186,
-      "qualityTier": "HQ",
-      "accent": "American",
-      "gender": "male",
-      "age": "young",
-      "primaryUseCase": "Ultra-Natural Podcasts, AI Companions & Honest Commentary",
-      "styleTags": [
-        "relaxed",
-        "natural",
-        "casual",
-        "human",
-        "unscripted"
-      ],
-      "categories": [
-        "agents",
-        "social",
-        "storytelling"
-      ],
-      "addsCount": 4910,
-      "chars1y": 11413452,
-      "noticePeriodDays": 730,
-      "headline": "Hyper-human, relaxed American male with natural conversational breath",
-      "editorialSummary": "Captures unscripted human cadence: natural breath intakes, relaxed phrasing, zero \"AI announcer\" sheen. Built for conversational agents, podcasts, and authentic commentary.",
-      "vocalNotes": "Sounds unmistakably like someone speaking into a podcast mic rather than reading a teleprompter.",
-      "bestFor": [
-        "Conversational AI companions and casual voice agents",
-        "Chill podcast-style commentary and personal essays",
-        "Authentic, non-salesy creator brand reads"
-      ],
-      "skipFor": [
-        "High-energy hype ads or formal corporate press releases"
-      ],
-      "recommendedSettings": {
-        "model": "eleven_v4",
-        "stability": 0.42,
-        "similarityBoost": 0.78,
-        "style": 0.2,
-        "speed": 1
-      }
-    },
-    {
       "slug": "aries",
       "shortName": "Aries",
       "fullName": "Aries - Clear, Youthful, and Calm",
@@ -1050,10 +1002,10 @@
       "recommendedUpgradeSlugs": [
         "marcus",
         "joseph",
-        "noah"
+        "miles"
       ],
       "migrationNotes": "Chris is popular in conversational chatbots and casual explainer scripts. Caleb is the official Infinity replacement.",
-      "honestFitNote": "Audition Marcus for higher-energy clarity, Joseph for customer-support phone reliability, or Noah if you want ultra-relaxed podcast realism with natural breathing."
+      "honestFitNote": "Audition Marcus for higher-energy clarity, Joseph for customer-support phone reliability, or Miles for smooth conversational storytelling."
     },
     {
       "slug": "bill",
@@ -1256,10 +1208,10 @@
       "recommendedUpgradeSlugs": [
         "marcus",
         "miles",
-        "noah"
+        "logan"
       ],
       "migrationNotes": "Baxter keeps the Australian accent natively. Switch hardcoded IKne3meq5aSn9XLyUdCD references before Dec 31, 2026.",
-      "honestFitNote": "Stick with Baxter if you specifically want an Australian accent. For natural conversational American voices, audition Miles (smooth creator), Noah (relaxed podcast), or Marcus (upbeat explainer)."
+      "honestFitNote": "Stick with Baxter if you specifically want an Australian accent. For natural conversational American voices, audition Miles (smooth creator), Logan (steady walkthrough), or Marcus (upbeat explainer)."
     },
     {
       "slug": "sarah",
@@ -1391,11 +1343,11 @@
       },
       "recommendedUpgradeSlugs": [
         "miles",
-        "noah",
+        "logan",
         "don"
       ],
       "migrationNotes": "Maisie (23K+ adds) is the official female Infinity swap for Matilda (XrExE9yKIg1WjnnlVkGX).",
-      "honestFitNote": "Maisie preserves Matilda’s warm female neighbor feel. For paired male conversational narrators on multi-voice channels, Miles, Noah, and Don match that natural casual warmth."
+      "honestFitNote": "Maisie preserves Matilda’s warm female neighbor feel. For paired male conversational narrators on multi-voice channels, Miles, Logan, and Don match that natural casual warmth."
     },
     {
       "slug": "river",
@@ -1426,10 +1378,10 @@
       "recommendedUpgradeSlugs": [
         "summer",
         "aries",
-        "noah"
+        "don"
       ],
       "migrationNotes": "Elowen is the official Infinity substitute for River (SAz9YHcvj6GT2YYXdXww).",
-      "honestFitNote": "Elowen is the closest default swap. For whisper-quiet calm/wellness try Summer; for composed educational essays try Aries; for chill conversational narration try Noah."
+      "honestFitNote": "Elowen is the closest default swap. For whisper-quiet calm/wellness try Summer; for composed educational essays try Aries; for steady long-form narration try Don."
     },
     {
       "slug": "alice",

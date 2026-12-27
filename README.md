@@ -2,13 +2,13 @@
 
 A standalone, zero-dependency, offline-capable Model Context Protocol (MCP) server for ElevenLabs voice casting, measured words-per-minute (WPM) script timing, and December 31, 2026 retiring Default Voice ID migration scanning.
 
-All 7 read-only tools, 2 MCP resources, and the full bundled dataset (17 audited Voice Library voices plus 54 retiring Default and legacy routed ElevenLabs voice IDs) run completely locally inside Node.js or Docker with zero network calls and zero API keys.
+All 7 read-only tools, 2 MCP resources, and the full bundled dataset (16 audited Voice Library voices plus 54 retiring Default and legacy routed ElevenLabs voice IDs) run completely locally inside Node.js or Docker with zero network calls and zero API keys.
 
 > **Independence & Disclosure:** AIVoiceDB is an independent resource and is not affiliated with, sponsored by, endorsed by, or operated by ElevenLabs. AIVoiceDB creates and promotes some catalog voices and may earn rewards when you use those voices. The companion web directory and reference pages are published at [aivoicedb.com](https://aivoicedb.com).
 
 ## Bundled Local Dataset (`data/catalog.json`)
 
-- **17 audited Voice Library profiles:** exact 20-character ElevenLabs voice IDs, measured WPM (125-215 WPM), vocal notes, recommended settings, and `best_for` / `skip_for` casting notes.
+- **16 audited Voice Library profiles:** exact 20-character ElevenLabs voice IDs, measured WPM (125-215 WPM), vocal notes, recommended settings, and `best_for` / `skip_for` casting notes.
 - **54 retiring, broken and legacy ElevenLabs voice IDs:**
   - All 19 Default Voice IDs retiring on December 31, 2026 mapped to replacement IDs. All are the official Infinity voices except Callum's, which is the Voice Library voice with the same name.
   - The Callum replacement ID in ElevenLabs' own table (`fs2OqxduwXgp9foh2xjK`), which returns `voice_not_found`.
@@ -21,15 +21,15 @@ All 7 read-only tools, 2 MCP resources, and the full bundled dataset (17 audited
 | :--- | :--- |
 | `plan_voice_integration` | Generates Vapi and n8n guarded JSON patches or Retell workspace lookup steps for a source voice ID, catalog slug, or use case. |
 | `match_voices` | Scores and ranks bundled voices by use case, tone, gender, accent, quality tier, and WPM bounds. |
-| `browse_voices` | Lists and filters all 17 bundled voices by category, quality tier, or sort order. |
+| `browse_voices` | Lists and filters all 16 bundled voices by category, quality tier, or sort order. |
 | `get_voice` | Returns full casting specs, measured WPM, tradeoffs, settings, and a Python SDK snippet for a slug or 20-character voice ID. |
 | `check_deprecated_voice_ids` | Scans pasted code, JSON workflows, or voice IDs locally against all 54 IDs, returning line numbers and auto-patching only the 19 retiring Defaults and the broken Callum replacement ID from the ElevenLabs table. |
 | `get_dec31_replacement` | Looks up the replacement, observed legacy route, or audited alternatives for any retiring Default or legacy voice name/ID. |
-| `estimate_script_duration` | Calculates spoken duration and character count across all 17 bundled voices using measured WPM, ranked against an optional `target_seconds`. |
+| `estimate_script_duration` | Calculates spoken duration and character count across all 16 bundled voices using measured WPM, ranked against an optional `target_seconds`. |
 
 ## Bundled MCP Resources
 
-- `aivoicedb://voices` - Full 17-voice catalog JSON
+- `aivoicedb://voices` - Full 16-voice catalog JSON
 - `aivoicedb://dec-31` - 19-voice December 31, 2026 Default Voice retirement map JSON
 
 ## Quick Start

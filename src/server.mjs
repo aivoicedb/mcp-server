@@ -40,14 +40,14 @@ export const TOOLS = [
         quality: { type: 'string', enum: ['HQ', 'Pro'] },
         min_wpm: { type: 'number' },
         max_wpm: { type: 'number' },
-        limit: { type: 'number', description: 'Max results to return (1-17, default 5).' },
+        limit: { type: 'number', description: 'Max results to return (1-16, default 5).' },
       },
       required: ['use_case'],
     },
   },
   {
     name: 'browse_voices',
-    description: 'Browse or filter the bundled AIVoiceDB catalog of 17 auditioned ElevenLabs voices completely offline.',
+    description: 'Browse or filter the bundled AIVoiceDB catalog of 16 auditioned ElevenLabs voices completely offline.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -98,7 +98,7 @@ export const TOOLS = [
   {
     name: 'estimate_script_duration',
     description:
-      'Estimate spoken duration and ElevenLabs character count locally for a script across all 17 bundled voices using measured WPM (125-215 WPM). Optionally pass target_seconds to rank voices that fit your target video length best.',
+      'Estimate spoken duration and ElevenLabs character count locally for a script across all 16 bundled voices using measured WPM (125-215 WPM). Optionally pass target_seconds to rank voices that fit your target video length best.',
     inputSchema: {
       type: 'object',
       properties: {
