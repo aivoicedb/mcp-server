@@ -138,7 +138,7 @@ export function matchVoices(query) {
     ...new Set(
       qText
         .split(/[^a-z0-9]+/)
-        .filter((t) => t.length >= 2 && !/^(the|for|best|voice|voices|id|ids|elevenlabs|11labs|what|is|my|an|to)$/.test(t))
+        .filter((t) => t.length >= 2 && !/^(the|for|best|voice|voices|id|ids|elevenlabs|11labs|what|is|my|an|to|audio)$/.test(t))
     ),
   ];
 
