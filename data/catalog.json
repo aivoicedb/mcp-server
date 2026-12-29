@@ -5,7 +5,7 @@
     "attribution": "ElevenLabs and the ElevenLabs logo are registered trademarks or trademarks of ElevenLabs, Inc. AIVoiceDB is an independent resource. It is not affiliated with, sponsored by, endorsed by, or operated by ElevenLabs.",
     "disclosure": "Independent resource, not affiliated with ElevenLabs. AIVoiceDB creates and promotes some catalog voices and may earn rewards when you use those voices.",
     "cutoffDate": "2026-12-31",
-    "lastVerified": "2026-12-23",
+    "lastVerified": "2026-12-27",
     "officialDefaultsSource": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices",
     "officialLegacySource": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-legacy-voices"
   },
@@ -41,8 +41,8 @@
         "commercial",
         "agents"
       ],
-      "addsCount": 4482,
-      "chars1y": 19505835,
+      "addsCount": 4835,
+      "chars1y": 21122139,
       "noticePeriodDays": 730,
       "headline": "Energetic young American voice for Shorts hooks, product demos and upbeat AI agents",
       "editorialSummary": "Crisp, forward-leaning delivery at 215 WPM with clean consonant attack that cuts through mobile phone speakers and background music beds. The same energy suits product demos, sales calls and upbeat support agents.",
@@ -58,7 +58,7 @@
       ],
       "skipFor": [
         "Slow bedtime stories, meditation, or calm ASMR",
-        "IVR menus and calls with upset customers, where Joseph is calmer",
+        "IVR menus and calls with upset customers, where Marcus fits better",
         "Somber true-crime documentaries needing heavy bass gravitas",
         "Formal enterprise legal or compliance training"
       ],
@@ -99,8 +99,8 @@
         "storytelling",
         "shorts"
       ],
-      "addsCount": 5153,
-      "chars1y": 18616091,
+      "addsCount": 5395,
+      "chars1y": 19239004,
       "noticePeriodDays": 730,
       "headline": "Versatile, upbeat American narrator for explainers, news, and product demos",
       "editorialSummary": "Studio-clean young American male with crisp diction and energetic forward momentum at 206 WPM. Easily bridges YouTube explainers, commercials, and friendly voice assistants.",
@@ -109,6 +109,7 @@
         "Daily tech, finance, and business YouTube explainers",
         "SaaS product walkthroughs, onboarding videos, and ad spots",
         "Upbeat voice assistants, sales calls and customer support agents",
+        "IVR menus and order readbacks that need a clear, polished voice",
         "Motivational clips and upbeat news summaries",
         "Drop-in American upgrade for retiring Liam, Will, Eric, and Chris defaults"
       ],
@@ -128,7 +129,7 @@
     {
       "slug": "nathan",
       "shortName": "Nathan",
-      "fullName": "Nathan - High-Pitched Nerd",
+      "fullName": "Nathan - Funny Nerd Cartoon Character",
       "voiceId": "g2W4HAjKvdW93AmsjsOx",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=g2W4HAjKvdW93AmsjsOx",
       "previewDurationSec": 5.69,
@@ -151,8 +152,8 @@
         "gaming",
         "shorts"
       ],
-      "addsCount": 6730,
-      "chars1y": 9838822,
+      "addsCount": 7017,
+      "chars1y": 10307505,
       "noticePeriodDays": 730,
       "headline": "Distinctive comedic nerd character built for animation, gaming, and trivia",
       "editorialSummary": "Instantly recognizable high-pitched comedic character voice at 169 WPM with crisp comedic timing and animated inflection that never muddies words.",
@@ -178,7 +179,7 @@
     {
       "slug": "colby",
       "shortName": "Colby",
-      "fullName": "Colby - Southern, Wise, Intelligent",
+      "fullName": "Colby - Warm & Friendly Southern Narrator",
       "voiceId": "XXxEgZQUteXm4aqJs5PQ",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=XXxEgZQUteXm4aqJs5PQ",
       "previewDurationSec": 6.11,
@@ -202,8 +203,8 @@
         "audiobooks",
         "documentary"
       ],
-      "addsCount": 941,
-      "chars1y": 1000511,
+      "addsCount": 1004,
+      "chars1y": 1011086,
       "noticePeriodDays": 730,
       "headline": "Warm, grounded Southern narrator with fireside storytelling authority",
       "editorialSummary": "Unrushed, resonant Southern American storyteller at 177 WPM, with authentic warmth without caricature, built for Americana documentaries, Western fiction, and mentor narration.",
@@ -212,6 +213,7 @@
         "Americana documentaries, ranch/outdoor brands, and regional history",
         "Southern fiction, Westerns, and character-driven audiobooks",
         "Southern help desks and home-services phone lines",
+        "Calm, unhurried calls with upset customers, where a Southern accent fits",
         "Warm mentor upgrade for retiring Bill and Roger default voices"
       ],
       "skipFor": [
@@ -230,7 +232,7 @@
     {
       "slug": "joseph",
       "shortName": "Joseph",
-      "fullName": "Joseph - Customer Support Agent",
+      "fullName": "Joseph - Support Agent & AI Voice Assistant",
       "voiceId": "8fcyCHOzlKDlxh1InJSf",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=8fcyCHOzlKDlxh1InJSf",
       "previewDurationSec": 6.77,
@@ -256,8 +258,8 @@
         "explainers",
         "commercial"
       ],
-      "addsCount": 19379,
-      "chars1y": 415115976,
+      "addsCount": 19915,
+      "chars1y": 454694693,
       "noticePeriodDays": 730,
       "headline": "Calm American voice for customer support and appointment reminders",
       "editorialSummary": "Joseph has a steady, conversational delivery. Audition him for an inbound help desk, an appointment line or a short IVR menu.",
@@ -283,7 +285,7 @@
     {
       "slug": "jake",
       "shortName": "Jake",
-      "fullName": "Jake - Deep, Smooth, Dramatic",
+      "fullName": "Jake - Deep, Calm, Dark",
       "voiceId": "ev2kMR9ZJZZsemuogS5u",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=ev2kMR9ZJZZsemuogS5u",
       "previewDurationSec": 5.28,
@@ -307,11 +309,11 @@
         "documentary",
         "storytelling"
       ],
-      "addsCount": 25231,
-      "chars1y": 80218843,
+      "addsCount": 26069,
+      "chars1y": 84331918,
       "noticePeriodDays": 730,
       "headline": "Deep, velvet-smooth baritone for true crime, thrillers, and dark documentaries",
-      "editorialSummary": "Trusted by 25.2K+ creators with 80M+ annual characters. Controlled, resonant baritone that delivers suspense without cartoonish growling.",
+      "editorialSummary": "Trusted by 26K+ creators with 84M+ annual characters. Controlled, resonant baritone that delivers suspense without cartoonish growling.",
       "vocalNotes": "Rich chest resonance with poised dramatic pauses. Holds listener focus across 40-minute documentary scripts and full-length thrillers. A natural paid upgrade for retiring Brian and George.",
       "bestFor": [
         "True crime, unsolved mysteries, and dark history YouTube documentaries",
@@ -333,7 +335,7 @@
     {
       "slug": "don",
       "shortName": "Don",
-      "fullName": "Don - Social Media and Audiobook Voice",
+      "fullName": "Don - Social Media & Audiobook Voice",
       "voiceId": "8IbUB2LiiCZ85IJAHNnZ",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=8IbUB2LiiCZ85IJAHNnZ",
       "previewDurationSec": 8.18,
@@ -357,11 +359,11 @@
         "documentary",
         "social"
       ],
-      "addsCount": 66217,
-      "chars1y": 125373847,
+      "addsCount": 67395,
+      "chars1y": 125625037,
       "noticePeriodDays": 730,
-      "headline": "Most-added studio narrator (66K+ libraries) for audiobooks and YouTube stories",
-      "editorialSummary": "Over 66,000 library saves and 125M+ yearly characters. Measured 161 WPM cadence engineered for fatigue-free long-form listening across chapters and mini-docs.",
+      "headline": "Most-added studio narrator (67K+ libraries) for audiobooks and YouTube stories",
+      "editorialSummary": "Over 67,000 library saves and 125M+ yearly characters. Measured 161 WPM cadence engineered for fatigue-free long-form listening across chapters and mini-docs.",
       "vocalNotes": "Even, grounded American delivery with zero listener fatigue over multi-hour renders. Slightly slower and steadier than Tim Hook, making it ideal for 10-60 minute formats.",
       "bestFor": [
         "Full-length nonfiction and fiction audiobooks",
@@ -382,7 +384,7 @@
     {
       "slug": "miles",
       "shortName": "Miles",
-      "fullName": "Miles - Confident, Upbeat and Smooth",
+      "fullName": "Miles",
       "voiceId": "vSjOBQp24DUB2COr2xI9",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=vSjOBQp24DUB2COr2xI9",
       "previewDurationSec": 6.22,
@@ -406,8 +408,8 @@
         "storytelling",
         "commercial"
       ],
-      "addsCount": 13311,
-      "chars1y": 24821316,
+      "addsCount": 13692,
+      "chars1y": 26753099,
       "noticePeriodDays": 730,
       "headline": "Smooth, conversational young American voice that sounds like a real creator",
       "editorialSummary": "Natural 212 WPM delivery stripped of cheesy \"radio announcer\" stiffness. Pairs effortlessly with storytime Shorts, creator commentary, and founder-style UGC ads.",
@@ -431,7 +433,7 @@
     {
       "slug": "logan",
       "shortName": "Logan",
-      "fullName": "Logan - Genuine, Steady, and Deep",
+      "fullName": "Logan - Young Storyteller",
       "voiceId": "jD4PjnscE4XmlzgsuqY0",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=jD4PjnscE4XmlzgsuqY0",
       "previewDurationSec": 6.09,
@@ -455,11 +457,11 @@
         "storytelling",
         "audiobooks"
       ],
-      "addsCount": 48264,
-      "chars1y": 81525171,
+      "addsCount": 49722,
+      "chars1y": 71327044,
       "noticePeriodDays": 730,
-      "headline": "Warm, deep baritone (48K+ libraries) for sincere narration and onboarding",
-      "editorialSummary": "One of the highest-saved HQ voices in the catalog (48.2K+ adds, 81.5M+ yearly chars). Genuine, approachable low-mid register that builds immediate trust.",
+      "headline": "Warm, deep baritone (49K+ libraries) for sincere narration and onboarding",
+      "editorialSummary": "One of the highest-saved HQ voices in the catalog (49.7K+ adds, 71.3M+ yearly chars). Genuine, approachable low-mid register that builds immediate trust.",
       "vocalNotes": "Natural warmth without sounding overly dark. Sits cleanly between Joseph (phone support) and Jake (dark suspense). Ideal for educational apps and sincere brand storytelling.",
       "bestFor": [
         "Educational courses, guided app onboarding, and explainer series",
@@ -504,11 +506,11 @@
         "explainers",
         "shorts"
       ],
-      "addsCount": 13893,
-      "chars1y": 31080080,
+      "addsCount": 16146,
+      "chars1y": 37149053,
       "noticePeriodDays": 730,
       "headline": "Sharp, deadpan-witty HQ comedy voice for tech satire and gaming channels",
-      "editorialSummary": "13.8K+ adds and 31M+ yearly characters. Drier and slightly lower-pitched than Nathan. Nails self-aware tech commentary, sarcastic gaming scripts, and comedic video essays.",
+      "editorialSummary": "16.1K+ adds and 37M+ yearly characters. Drier and slightly lower-pitched than Nathan. Nails self-aware tech commentary, sarcastic gaming scripts, and comedic video essays.",
       "vocalNotes": "Crisp comedic beats and dry emphasis (\"technically...\"). Pair with Nathan for two-character comedy banters.",
       "bestFor": [
         "Sarcastic tech/coding video essays and satire explainers",
@@ -553,10 +555,10 @@
         "storytelling",
         "audiobooks"
       ],
-      "addsCount": 15060,
-      "chars1y": 24904755,
+      "addsCount": 16624,
+      "chars1y": 27241156,
       "noticePeriodDays": 730,
-      "headline": "Measured, dramatic storyteller (15K+ libraries) for fantasy lore and trailers",
+      "headline": "Measured, dramatic storyteller (16K+ libraries) for fantasy lore and trailers",
       "editorialSummary": "Deliberate 160 WPM pacing with atmospheric poise. Built for RPG world-building, fantasy audiobooks, and dramatic story arcs.",
       "vocalNotes": "Controlled tension and deliberate clause breaks (\"every twist... and turn\") that give orchestral scores room to breathe.",
       "bestFor": [
@@ -601,8 +603,8 @@
         "audiobooks",
         "documentary"
       ],
-      "addsCount": 7183,
-      "chars1y": 13759533,
+      "addsCount": 7797,
+      "chars1y": 16697840,
       "noticePeriodDays": 730,
       "headline": "Slow, raspy low baritone (157 WPM) built for horror, noir, and mystery",
       "editorialSummary": "Grittier and slower than Jake. Brings natural gravelly texture at 157 WPM for late-night horror, creepy pasta, and detective noir.",
@@ -650,8 +652,8 @@
         "commercial",
         "audiobooks"
       ],
-      "addsCount": 4733,
-      "chars1y": 13080132,
+      "addsCount": 5173,
+      "chars1y": 14460036,
       "noticePeriodDays": 730,
       "headline": "HQ conversational Southern storyteller with authentic porch-talk ease",
       "editorialSummary": "Lighter and more conversational than Colby while preserving authentic Southern warmth at 181 WPM. Ideal for regional commercials, hospitality, and friendly story channels.",
@@ -675,7 +677,7 @@
     {
       "slug": "aries",
       "shortName": "Aries",
-      "fullName": "Aries - Clear, Youthful, and Calm",
+      "fullName": "Aries - Epic",
       "voiceId": "CJgwg9MvsyDQ2txugmDS",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=CJgwg9MvsyDQ2txugmDS",
       "previewDurationSec": 6.69,
@@ -698,10 +700,10 @@
         "storytelling",
         "documentary"
       ],
-      "addsCount": 4218,
-      "chars1y": 24907887,
+      "addsCount": 4351,
+      "chars1y": 25606432,
       "noticePeriodDays": 730,
-      "headline": "Steady, composed HQ narrator (24.9M chars/yr) for philosophy and education",
+      "headline": "Steady, composed HQ narrator (25.6M chars/yr) for philosophy and education",
       "editorialSummary": "Poised, crisp young American male with steady emotional control. Excels on stoic philosophy, self-improvement essays, and structured e-learning courses.",
       "vocalNotes": "Clean articulation with calm authority. Avoids shouty hype while keeping brisk, engaging flow.",
       "bestFor": [
@@ -723,7 +725,7 @@
     {
       "slug": "seth",
       "shortName": "Seth",
-      "fullName": "Seth - Deep, Sharp & Persuasive",
+      "fullName": "Seth - Deep, Sharp, Persuasive",
       "voiceId": "vubqaTMOTgKEEb0c70n1",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=vubqaTMOTgKEEb0c70n1",
       "previewDurationSec": 6.09,
@@ -746,8 +748,8 @@
         "documentary",
         "explainers"
       ],
-      "addsCount": 1561,
-      "chars1y": 2999926,
+      "addsCount": 1709,
+      "chars1y": 3367465,
       "noticePeriodDays": 730,
       "headline": "Sharp, executive baritone for B2B pitches, finance essays, and documentaries",
       "editorialSummary": "Composed, persuasive middle-aged American male at 177 WPM. Built for high-trust boardroom explainers, finance documentaries, and luxury brand reads.",
@@ -793,8 +795,8 @@
         "asmr",
         "storytelling"
       ],
-      "addsCount": 1725,
-      "chars1y": 1032756,
+      "addsCount": 1964,
+      "chars1y": 1219547,
       "noticePeriodDays": 730,
       "headline": "Close-mic female ASMR whisper voice (125 WPM) for sleep and relaxation",
       "editorialSummary": "Genuine intimate whisper register at 125 WPM, with unhurried breaths and soft consonants tailored for sleep stories, mindfulness apps, and ASMR channels.",
@@ -849,7 +851,7 @@
         "don"
       ],
       "migrationNotes": "Brian is one of the most widely hardcoded ElevenLabs IDs across open-source repos and faceless YouTube templates. Swap retiring code defaults to Sawyer (official ElevenLabs Infinity replacement; paid plan required for API calls) first, then audition Jake or Colby if you want smoother studio polish or warmer storytelling.",
-      "honestFitNote": "Sawyer is slightly grittier than Brian. Choose Jake for velvet-smooth dark narration (25K+ libraries), Colby for warm grounded storytelling, or Don for fatigue-free multi-hour audiobooks."
+      "honestFitNote": "Sawyer is slightly grittier than Brian. Choose Jake for velvet-smooth dark narration (26K+ libraries), Colby for warm grounded storytelling, or Don for fatigue-free multi-hour audiobooks."
     },
     {
       "slug": "liam",
@@ -917,7 +919,7 @@
         "logan"
       ],
       "migrationNotes": "Roger appears near the top of ElevenLabs legacy voice lists, so many SDK quickstarts default to CwhRBWXzGAHq8TQ4Fs17. Switch defaults to Darian for safe Infinity coverage.",
-      "honestFitNote": "If you loved Roger for warm, unhurried authority, audition Colby for grounded warmth, Don (66K+ libraries) for steady documentaries/audiobooks, or Logan for sincere product narration."
+      "honestFitNote": "If you loved Roger for warm, unhurried authority, audition Colby for grounded warmth, Don (67K+ libraries) for steady documentaries/audiobooks, or Logan for sincere product narration."
     },
     {
       "slug": "will",
@@ -981,11 +983,11 @@
       },
       "recommendedUpgradeSlugs": [
         "marcus",
-        "joseph",
-        "logan"
+        "tim-hook",
+        "colby"
       ],
       "migrationNotes": "Eric is heavily embedded in Vapi, Retell, and Twilio starter kits. Eddie is the official Infinity swap.",
-      "honestFitNote": "Try Joseph for a calm service call or Marcus for a more upbeat welcome. Verify digits and names on a test line."
+      "honestFitNote": "Try Marcus for a clear service call, Tim Hook for a more upbeat welcome or Colby for a slower, Southern read. Verify digits and names on a test line."
     },
     {
       "slug": "chris",
@@ -1015,11 +1017,11 @@
       },
       "recommendedUpgradeSlugs": [
         "marcus",
-        "joseph",
+        "tim-hook",
         "miles"
       ],
       "migrationNotes": "Chris is popular in conversational chatbots and casual explainer scripts. Caleb is the official Infinity replacement.",
-      "honestFitNote": "Audition Marcus for higher-energy clarity, Joseph for customer-support phone reliability, or Miles for smooth conversational storytelling."
+      "honestFitNote": "Audition Marcus for clear explainers and support, Tim Hook for a more upbeat agent, or Miles for smooth conversational storytelling."
     },
     {
       "slug": "bill",
@@ -1110,11 +1112,11 @@
         "voiceId": "5OSluWlAJntR1KG2pWaB",
         "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=5OSluWlAJntR1KG2pWaB",
         "deadTableId": "fs2OqxduwXgp9foh2xjK",
-        "idNote": "The ID in ElevenLabs' replacement table, fs2OqxduwXgp9foh2xjK, returns voice_not_found. Developers who tested both report that 5OSluWlAJntR1KG2pWaB works. It is the Voice Library voice with the same name, from a different publisher. Listen before you switch.",
+        "idNote": "The ID in ElevenLabs' replacement table, fs2OqxduwXgp9foh2xjK, returns voice_not_found. Developers who tested both report that 5OSluWlAJntR1KG2pWaB works. It is the Voice Library voice with the same name, Callum - Husky Trickster, from a different publisher. Listen before you switch.",
         "previewAudio": null,
         "accent": "American",
         "gender": "Male",
-        "description": "Voice Library voice with the name ElevenLabs lists as the replacement for Callum. The ID in its table (fs2OqxduwXgp9foh2xjK) returns voice_not_found.",
+        "description": "Voice Library voice with the name ElevenLabs lists as the replacement for Callum. The ID in its table does not work.",
         "addsCount": null
       },
       "recommendedUpgradeSlugs": [
@@ -1187,11 +1189,11 @@
       },
       "recommendedUpgradeSlugs": [
         "marcus",
-        "joseph",
-        "seth"
+        "seth",
+        "colby"
       ],
       "migrationNotes": "Daniel powers countless daily news bots and educational scripts. Finley is the official British Infinity swap (42K+ adds).",
-      "honestFitNote": "Use Finley to preserve a British news-anchor accent. If an American voice fits your audience better, Marcus (upbeat news/explainers), Seth (executive briefings), and Joseph (clear assistants) are strong HQ upgrades."
+      "honestFitNote": "Use Finley to preserve a British news-anchor accent. If an American voice fits your audience better, try Marcus (upbeat news and explainers), Seth (executive briefings) or Colby (warm Southern narration)."
     },
     {
       "slug": "charlie",
@@ -1224,7 +1226,7 @@
         "miles",
         "logan"
       ],
-      "migrationNotes": "Baxter keeps the Australian accent natively. Switch hardcoded IKne3meq5aSn9XLyUdCD references before Dec 31, 2026.",
+      "migrationNotes": "Baxter keeps the Australian accent natively. Switch hardcoded IKne3meq5aSn9XLyUdCD references, which expire Dec 31, 2026.",
       "honestFitNote": "Stick with Baxter if you specifically want an Australian accent. For natural conversational American voices, audition Miles (smooth creator), Logan (steady walkthrough), or Marcus (upbeat explainer)."
     },
     {
@@ -1255,11 +1257,11 @@
       },
       "recommendedUpgradeSlugs": [
         "summer",
-        "joseph",
-        "marcus"
+        "marcus",
+        "tim-hook"
       ],
       "migrationNotes": "Sarah (EXAVITQu4vr4xnSDxMaL, formerly Bella/Sarah slot) is one of the top 3 most-referenced ElevenLabs voice IDs across n8n, Vapi, and Home Assistant configs. Talia is the official female Infinity replacement.",
-      "honestFitNote": "Talia is the suggested replacement. Compare Summer for a softer delivery, or audition Joseph and Marcus if a different voice fits your support line."
+      "honestFitNote": "Talia is the suggested replacement. Compare Summer for a softer delivery, or audition Marcus and Tim Hook if a different voice fits your support line. Both are male voices."
     },
     {
       "slug": "jessica",
@@ -1425,10 +1427,10 @@
       },
       "recommendedUpgradeSlugs": [
         "marcus",
-        "joseph",
-        "aries"
+        "aries",
+        "logan"
       ],
-      "migrationNotes": "Before December 31, 2026, replace the Alice voice ID (Xb7hH8MSUJpSbSDYk0k2) with the Alicia voice ID (BFd5oBc2DDna33pSi4Gf).",
+      "migrationNotes": "The Alice voice ID (Xb7hH8MSUJpSbSDYk0k2) expires December 31, 2026. Replace it with the Alicia voice ID (BFd5oBc2DDna33pSi4Gf).",
       "honestFitNote": "Alice and Alicia are distinct voices. Preview Alicia and compare the pacing and pronunciation with an existing Alice recording. Voice Library API use requires a paid ElevenLabs plan."
     },
     {
@@ -1471,7 +1473,7 @@
       "name": "Adam (Default, no listed replacement)",
       "voiceId": "pNInz6obpgDQGcFmaJgB",
       "status": "default_unlisted",
-      "note": "ElevenLabs still returns Adam as a Default voice and says all Default voices expire December 31, 2026. Its replacement table does not list Adam. A Voice Library voice with the same name is reported under the candidate ID. Open it and confirm the owner before you switch.",
+      "note": "Adam is a Default voice, and ElevenLabs says all Default voices expire December 31, 2026. Its replacement table does not list Adam. A Voice Library voice with the same name is reported under the candidate ID. Open it and confirm the owner before you switch.",
       "suggestedInfinityName": "Adam - Dominant, Firm",
       "suggestedInfinityId": "eGSd0uV8dNQnZuEEX9lu",
       "upgradeSlugs": [
@@ -1484,13 +1486,13 @@
       "name": "Bella (Default, no listed replacement)",
       "voiceId": "hpp4J3VqNfWAUOO0d1Us",
       "status": "default_unlisted",
-      "note": "ElevenLabs still returns Bella as a Default voice and says all Default voices expire December 31, 2026. Its replacement table does not list Bella. A Voice Library voice with the same name is reported under the candidate ID. Open it and confirm the owner before you switch.",
+      "note": "Bella is a Default voice, and ElevenLabs says all Default voices expire December 31, 2026. Its replacement table does not list Bella. A Voice Library voice with the same name is reported under the candidate ID. Open it and confirm the owner before you switch.",
       "suggestedInfinityName": "Bella - Professional, Bright, Warm",
       "suggestedInfinityId": "dsigZNN9uZvzbZVKvb6a",
       "upgradeSlugs": [
         "summer",
         "marcus",
-        "joseph"
+        "tim-hook"
       ]
     },
     {
@@ -1504,7 +1506,7 @@
       "upgradeSlugs": [
         "summer",
         "marcus",
-        "joseph"
+        "tim-hook"
       ]
     },
     {
