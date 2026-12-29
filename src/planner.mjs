@@ -66,6 +66,7 @@ function creator(v, selected = false) {
     measured_wpm: v.measuredWpm,
     best_for: v.bestFor[0],
     skip_for: v.skipFor[0],
+    ...(v.creditNote ? { credit_note: v.creditNote } : {}),
   };
 }
 

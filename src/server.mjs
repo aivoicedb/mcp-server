@@ -127,6 +127,7 @@ function serializeVoice(v) {
     primary_use_case: v.primaryUseCase,
     library_adds: v.addsCount,
     annual_characters: v.chars1y,
+    credit_note: v.creditNote ?? null,
     headline: v.headline,
     vocal_notes: v.vocalNotes,
     best_for: v.bestFor,

@@ -175,15 +175,29 @@ export function matchVoices(query) {
       if (v.slug === 'tim-hook') score += 45;
       if (v.slug === 'marcus' || v.slug === 'miles') score += 25;
     }
-    if (/\b(vapi|retell|twilio|livekit|pipecat|support|service|customer|receptionist|helpdesk|callcenter|agent|phone|ivr|call|ghl)\b/.test(qText)) {
-      if (v.slug === 'joseph') score += 62;
-      if (v.slug === 'marcus' || v.slug === 'logan') score += 24;
+    // Marcus is the first phone and assistant pick, but he is upbeat. Joseph leads for a calm voice, IVR menus
+    // and Twilio, whose Conversation Relay does not carry Marcus.
+    if (/\b(vapi|retell|twilio|livekit|pipecat|support|service|customer|receptionist|helpdesk|help desk|callcenter|call center|agents?|assistants?|chatbots?|bots?|phone|ivr|calls?|sales|outbound|inbound|onboarding|ghl)\b/.test(qText)) {
+      const calm = /\b(calm|soothing|gentle|patient|ivr|twilio)\b/.test(qText);
+      if (v.slug === 'joseph') score += calm ? 110 : 50;
+      if (v.slug === 'marcus') score += calm ? 24 : 160;
+      if (v.slug === 'colby') score += 40;
+      if (v.slug === 'logan') score += 24;
+      if (v.slug === 'tim-hook' && /\b(sales|outbound)\b/.test(qText)) score += 60;
+    }
+    if (/\b(pdfs?|documents?|docs|articles?|rss|newsletters?|briefings?|podcasts?|courses?|e-?learning|training|blogs?)\b/.test(qText)) {
+      if (v.slug === 'marcus') score += 60;
+      if (v.slug === 'colby') score += 40;
+    }
+    if (/\b(audiobooks?|epub|ebooks?|documentar(y|ies)|history|memoirs?|biograph(y|ies))\b/.test(qText) && !/\b(dark|crime|mystery|thriller|horror|noir|fantasy|sleep|asmr)\b/.test(qText)) {
+      if (v.slug === 'colby') score += 70;
+      if (v.slug === 'don') score += 30;
     }
     if (/\b(explainer|news|tech|saas|commercial|faceless)\b/.test(qText) || (tokens.includes('youtube') && !/\bshorts?\b/.test(qText))) {
       if (v.slug === 'marcus') score += 42;
       if (v.slug === 'tim-hook' || v.slug === 'don') score += 24;
     }
-    if (/\b(nerd|cartoon|comedy|funny|animation|meme|game|gaming)\b/.test(qText)) {
+    if (/\b(nerd|nerdy|quirky|cartoon|comedy|funny|animation|npcs?|rpg|twitch|meme|game|gaming)\b/.test(qText)) {
       if (v.slug === 'nathan') score += 48;
       if (v.slug === 'nolan') score += 32;
       if (v.slug === 'revenant') score += 18;
