@@ -4,7 +4,7 @@ A standalone, zero-dependency, offline-capable Model Context Protocol (MCP) serv
 
 All 7 read-only tools, 2 MCP resources, and the full bundled dataset (16 audited Voice Library voices plus 54 retiring Default and legacy routed ElevenLabs voice IDs) run completely locally inside Node.js or Docker with zero network calls and zero API keys.
 
-> **Independence & Disclosure:** AIVoiceDB is an independent resource and is not affiliated with, sponsored by, endorsed by, or operated by ElevenLabs. AIVoiceDB creates and promotes some catalog voices and may earn rewards when you use those voices. The companion web directory and reference pages are published at [aivoicedb.com](https://aivoicedb.com).
+> **Independence & Disclosure:** AIVoiceDB is an independent resource and is not affiliated with, sponsored by, endorsed by, or operated by ElevenLabs. AIVoiceDB creates and promotes some catalog voices and may earn rewards when you use those voices. Tim Hook, Marcus, Nathan and Colby use 2x credits on ElevenLabs, though this can vary by plan, and we earn more when you use them. The companion web directory and reference pages are published at [aivoicedb.com](https://aivoicedb.com).
 
 ## Bundled Local Dataset (`data/catalog.json`)
 

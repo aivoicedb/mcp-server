@@ -60,7 +60,8 @@
         "similarityBoost": 0.8,
         "style": 0.35,
         "speed": 1.04
-      }
+      },
+      "creditNote": "Tim Hook uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice."
     },
     {
       "slug": "marcus",
@@ -99,6 +100,7 @@
       "bestFor": [
         "Daily tech, finance, and business YouTube explainers",
         "SaaS product walkthroughs, onboarding videos, and ad spots",
+        "Upbeat voice assistants, sales calls and customer support agents",
         "Motivational clips and upbeat news summaries",
         "Drop-in American upgrade for retiring Liam, Will, Eric, and Chris defaults"
       ],
@@ -112,7 +114,8 @@
         "similarityBoost": 0.78,
         "style": 0.25,
         "speed": 1
-      }
+      },
+      "creditNote": "Marcus uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice."
     },
     {
       "slug": "nathan",
@@ -161,7 +164,8 @@
         "similarityBoost": 0.85,
         "style": 0.45,
         "speed": 1.02
-      }
+      },
+      "creditNote": "Nathan uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice."
     },
     {
       "slug": "colby",
@@ -199,6 +203,7 @@
       "bestFor": [
         "Americana documentaries, ranch/outdoor brands, and regional history",
         "Southern fiction, Westerns, and character-driven audiobooks",
+        "Southern help desks and home-services phone lines",
         "Warm mentor upgrade for retiring Bill and Roger default voices"
       ],
       "skipFor": [
@@ -211,7 +216,8 @@
         "similarityBoost": 0.82,
         "style": 0.25,
         "speed": 0.97
-      }
+      },
+      "creditNote": "Colby uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice."
     },
     {
       "slug": "joseph",

@@ -46,7 +46,7 @@ test('bundled dataset contains 16 catalog voices and 53 unique migration/legacy 
     'slug', 'shortName', 'fullName', 'voiceId', 'shareUrl', 'previewDurationSec', 'previewTranscript',
     'measuredWpm', 'qualityTier', 'accent', 'gender', 'age', 'primaryUseCase', 'styleTags', 'categories',
     'addsCount', 'chars1y', 'noticePeriodDays', 'headline', 'editorialSummary', 'vocalNotes', 'bestFor',
-    'skipFor', 'recommendedSettings',
+    'skipFor', 'recommendedSettings', 'creditNote',
   ]);
   assert.equal(VOICES.length, 16);
   assert.equal(RETIRING_VOICES.length, 19);
@@ -90,6 +90,17 @@ test('all 7 tools and both resources execute 100% offline with globalThis.fetch 
       params: { name: 'match_voices', arguments: { use_case: 'YouTube Shorts hook', limit: 3 } },
     });
     assert.equal(matchGood.result.structuredContent.voices[0].slug, 'tim-hook');
+
+    for (const [useCase, slug] of [['customer support', 'marcus'], ['customer service', 'marcus'], ['fantasy rpg', 'revenant'], ['southern help desk', 'colby'], ['calm customer support', 'joseph'], ['twilio agent', 'joseph'], ['newsletter to audio', 'marcus'], ['history audiobook', 'colby'], ['horror audiobook', 'jake'], ['game npc dialogue', 'nathan']]) {
+      const { voices } = handleJsonRpcMessage({
+        jsonrpc: '2.0', id: 99, method: 'tools/call', params: { name: 'match_voices', arguments: { use_case: useCase, limit: 3 } },
+      }).result.structuredContent;
+      assert.equal(voices[0].slug, slug, useCase);
+      if (/calm|twilio/.test(useCase)) assert.ok(!voices.some((voice) => ['colby', 'summer'].includes(voice.slug)), useCase);
+      for (const voice of voices) {
+        assert.equal(/2x credits/.test(voice.credit_note ?? ''), ['tim-hook', 'marcus', 'nathan', 'colby'].includes(voice.slug));
+      }
+    }
 
     const matchBad = handleJsonRpcMessage({
       jsonrpc: '2.0',
