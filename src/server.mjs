@@ -319,6 +319,7 @@ export function executeTool(name, args = {}) {
         delta_from_target_seconds: targetSec ? estimatedSeconds - targetSec : null,
         quality_tier: v.qualityTier,
         primary_use_case: v.primaryUseCase,
+        credit_note: v.creditNote ?? null,
         share_url: v.shareUrl,
         page_url: `${META.url}/voices/${v.slug}`,
         _sort: targetSec ? deltaSeconds : idx,

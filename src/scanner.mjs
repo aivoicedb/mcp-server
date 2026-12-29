@@ -177,11 +177,12 @@ export function matchVoices(query) {
     }
     // Marcus is the first phone and assistant pick, but he is upbeat. Joseph leads for a calm voice, IVR menus
     // and Twilio, whose Conversation Relay does not carry Marcus.
-    if (/\b(vapi|retell|twilio|livekit|pipecat|support|service|customer|receptionist|helpdesk|help desk|callcenter|call center|agents?|assistants?|chatbots?|bots?|phone|ivr|calls?|sales|outbound|inbound|onboarding|ghl)\b/.test(qText)) {
+    const phone = /\b(vapi|retell|twilio|livekit|pipecat|support|service|customer|receptionist|helpdesk|help desk|callcenter|call center|agents?|assistants?|chatbots?|bots?|phone|ivr|calls?|sales|outbound|inbound|onboarding|ghl)\b/.test(qText);
+    if (phone) {
       const calm = /\b(calm|soothing|gentle|patient|ivr|twilio)\b/.test(qText);
-      if (v.slug === 'joseph') score += calm ? 110 : 50;
-      if (v.slug === 'marcus') score += calm ? 24 : 160;
-      if (v.slug === 'colby') score += 40;
+      if (v.slug === 'joseph') score += calm ? 110 : 30;
+      if (v.slug === 'marcus') score += calm ? 24 : 200;
+      if (v.slug === 'colby' && !calm) score += /\bsouthern\b/.test(qText) ? 160 : 40;
       if (v.slug === 'logan') score += 24;
       if (v.slug === 'tim-hook' && /\b(sales|outbound)\b/.test(qText)) score += 60;
     }
@@ -197,7 +198,7 @@ export function matchVoices(query) {
       if (v.slug === 'marcus') score += 42;
       if (v.slug === 'tim-hook' || v.slug === 'don') score += 24;
     }
-    if (/\b(nerd|nerdy|quirky|cartoon|comedy|funny|animation|npcs?|rpg|twitch|meme|game|gaming)\b/.test(qText)) {
+    if (/\b(nerd|nerdy|quirky|cartoon|comedy|funny|animation|npcs?|meme|game|gaming)\b/.test(qText)) {
       if (v.slug === 'nathan') score += 48;
       if (v.slug === 'nolan') score += 32;
       if (v.slug === 'revenant') score += 18;
@@ -211,7 +212,7 @@ export function matchVoices(query) {
       if (v.slug === 'dean') score += 34;
       if (v.slug === 'colby' || v.slug === 'revenant') score += 20;
     }
-    if (/\b(asmr|whisper|sleep|meditation|calm|female)\b/.test(qText)) {
+    if (/\b(asmr|whisper|sleep|meditation|female)\b/.test(qText) || (/\bcalm\b/.test(qText) && !phone)) {
       if (v.slug === 'summer') score += 55;
     }
 
