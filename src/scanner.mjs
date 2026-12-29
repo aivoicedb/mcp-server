@@ -176,16 +176,25 @@ export function matchVoices(query) {
       if (v.slug === 'marcus' || v.slug === 'miles') score += 25;
     }
     // Marcus is the first phone and assistant pick, but he is upbeat. Joseph leads for a calm voice, IVR menus
-    // and Twilio, whose Conversation Relay does not carry Marcus.
-    const phone = /\b(vapi|retell|twilio|livekit|pipecat|support|service|customer|receptionist|helpdesk|help desk|callcenter|call center|agents?|assistants?|chatbots?|bots?|phone|ivr|calls?|sales|outbound|inbound|onboarding|ghl)\b/.test(qText);
+    // and Twilio, whose Conversation Relay does not carry Marcus. Tim Hook is the high-energy pick: second for general
+    // support, first for sales, demos, ads and briefs that ask for energy, and wrong for calm or dark ones.
+    const phone = /\b(vapi|retell|twilio|livekit|pipecat|support|service|customers?|receptionists?|helpdesk|help desk|help cent(?:er|re)s?|callcenter|call center|agents?|assistants?|chatbots?|bots?|phone|ivr|calls?|callers?|complaints?|sales|outbound|inbound|onboarding|ghl)\b/.test(qText);
+    const calm = /\b(calm|soothing|gentle|patient|upset|angry|frustrated|complaints?|sensitive|ivr|twilio)\b/.test(qText);
+    const southern = /\bsouthern\b/.test(qText);
+    const quirky = /\b(quirky|nerdy?|cartoon|funny|comedy)\b/.test(qText);
+    const demo = /\b(demos?|commercials?|promos?|ads?|adverts?|launch)\b/.test(qText);
+    const energy = /\b(energetic|energy|excited|enthusiastic|lively|cheerful)\b/.test(qText);
+    const lively = !calm && !southern && !quirky && !/\b(sleep|bedtime|asmr|whisper|meditation|legal|compliance|dark|crime|mystery|thriller|horror|noir|somber|country|western|fantasy|epic|lore|documentar(?:y|ies)|audiobooks?)\b/.test(qText);
     if (phone) {
-      const calm = /\b(calm|soothing|gentle|patient|ivr|twilio)\b/.test(qText);
       if (v.slug === 'joseph') score += calm ? 110 : 30;
       if (v.slug === 'marcus') score += calm ? 24 : 200;
-      if (v.slug === 'colby' && !calm) score += /\bsouthern\b/.test(qText) ? 160 : 40;
+      if (v.slug === 'colby' && !calm) score += southern ? 160 : 40;
       if (v.slug === 'logan') score += 24;
-      if (v.slug === 'tim-hook' && /\b(sales|outbound)\b/.test(qText)) score += 60;
+      if (v.slug === 'tim-hook') score += calm ? -80 : !lively ? 0 : (demo || energy || /\b(sales|outbound|help cent(?:er|re)s?)\b/.test(qText)) ? 260 : 170;
+    } else if (lively && (demo || energy)) {
+      if (v.slug === 'tim-hook') score += 100;
     }
+    if (demo && quirky && v.slug === 'nathan') score += 90;
     if (/\b(pdfs?|documents?|docs|articles?|rss|newsletters?|briefings?|podcasts?|courses?|e-?learning|training|blogs?)\b/.test(qText)) {
       if (v.slug === 'marcus') score += 60;
       if (v.slug === 'colby') score += 40;

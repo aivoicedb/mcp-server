@@ -23,34 +23,42 @@
       "accent": "American",
       "gender": "male",
       "age": "young",
-      "primaryUseCase": "YouTube Shorts, Reels & Fast-Paced Storytelling",
+      "primaryUseCase": "YouTube Shorts, Storytelling, Product Demos & Upbeat AI Agents",
       "styleTags": [
         "excited",
         "punchy",
         "hook-first",
         "bright",
-        "creator"
+        "creator",
+        "upbeat",
+        "energetic"
       ],
       "categories": [
         "shorts",
         "social",
         "explainers",
-        "storytelling"
+        "storytelling",
+        "commercial",
+        "agents"
       ],
       "addsCount": 4482,
       "chars1y": 19505835,
       "noticePeriodDays": 730,
-      "headline": "High-retention young American creator voice built for 3-second Shorts hooks",
-      "editorialSummary": "Crisp, forward-leaning delivery at 215 WPM with clean consonant attack that cuts through mobile phone speakers and background music beds.",
+      "headline": "Energetic young American voice for Shorts hooks, product demos and upbeat AI agents",
+      "editorialSummary": "Crisp, forward-leaning delivery at 215 WPM with clean consonant attack that cuts through mobile phone speakers and background music beds. The same energy suits product demos, sales calls and upbeat support agents.",
       "vocalNotes": "Bright tenor-baritone register with natural upward emphasis on hook words. Holds cadence tightly without trailing off at sentence ends, minimizing manual edit cuts in CapCut or Premiere.",
       "bestFor": [
         "YouTube Shorts, TikTok, and Instagram Reels story hooks",
         "Fast-paced faceless explainers and surprising-fact channels",
         "Creator ad reads and SaaS feature launch clips",
-        "Serialized short-form mystery or entertainment recaps"
+        "Serialized short-form mystery or entertainment recaps",
+        "Commercials, product demos and explainer videos",
+        "Upbeat customer support, AI receptionists, virtual assistants and help center guides",
+        "Sales calls and customer onboarding"
       ],
       "skipFor": [
         "Slow bedtime stories, meditation, or calm ASMR",
+        "IVR menus and calls with upset customers, where Joseph is calmer",
         "Somber true-crime documentaries needing heavy bass gravitas",
         "Formal enterprise legal or compliance training"
       ],

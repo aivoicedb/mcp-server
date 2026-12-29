@@ -91,7 +91,7 @@ test('all 7 tools and both resources execute 100% offline with globalThis.fetch 
     });
     assert.equal(matchGood.result.structuredContent.voices[0].slug, 'tim-hook');
 
-    for (const [useCase, slug] of [['customer support', 'marcus'], ['customer service', 'marcus'], ['fantasy rpg', 'revenant'], ['southern help desk', 'colby'], ['calm customer support', 'joseph'], ['twilio agent', 'joseph'], ['newsletter to audio', 'marcus'], ['history audiobook', 'colby'], ['horror audiobook', 'jake'], ['game npc dialogue', 'nathan']]) {
+    for (const [useCase, slug] of [['customer support', 'marcus'], ['customer service', 'marcus'], ['fantasy rpg', 'revenant'], ['southern help desk', 'colby'], ['energetic customer support', 'tim-hook'], ['sales calls', 'tim-hook'], ['product demo', 'tim-hook'], ['support for upset customers', 'joseph'], ['upset callers', 'joseph'], ['customer complaints', 'joseph'], ['ai receptionists', 'marcus'], ['product demo call', 'tim-hook'], ['southern sales calls', 'colby'], ['sleep app promo', 'summer'], ['true crime promo', 'jake'], ['quirky commercial', 'nathan'], ['calm customer support', 'joseph'], ['twilio agent', 'joseph'], ['newsletter to audio', 'marcus'], ['history audiobook', 'colby'], ['horror audiobook', 'jake'], ['game npc dialogue', 'nathan']]) {
       const { voices } = handleJsonRpcMessage({
         jsonrpc: '2.0', id: 99, method: 'tools/call', params: { name: 'match_voices', arguments: { use_case: useCase, limit: 3 } },
       }).result.structuredContent;
