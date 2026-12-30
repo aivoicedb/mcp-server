@@ -46,7 +46,7 @@ test('bundled dataset contains 16 catalog voices and 53 unique migration/legacy 
     'slug', 'shortName', 'fullName', 'voiceId', 'shareUrl', 'previewDurationSec', 'previewTranscript',
     'measuredWpm', 'qualityTier', 'accent', 'gender', 'age', 'primaryUseCase', 'styleTags', 'categories',
     'addsCount', 'chars1y', 'noticePeriodDays', 'headline', 'editorialSummary', 'vocalNotes', 'bestFor',
-    'skipFor', 'recommendedSettings', 'creditNote',
+    'skipFor', 'recommendedSettings', 'creditNote', 'rateTier', 'dec31Safe',
   ]);
   assert.equal(VOICES.length, 16);
   assert.equal(RETIRING_VOICES.length, 19);
@@ -91,7 +91,7 @@ test('all 7 tools and both resources execute 100% offline with globalThis.fetch 
     });
     assert.equal(matchGood.result.structuredContent.voices[0].slug, 'tim-hook');
 
-    for (const [useCase, slug] of [['customer support', 'tim-hook'], ['customer service', 'tim-hook'], ['fantasy rpg', 'revenant'], ['southern help desk', 'colby'], ['energetic customer support', 'tim-hook'], ['sales calls', 'tim-hook'], ['product demo', 'tim-hook'], ['support for upset customers', 'marcus'], ['upset callers', 'marcus'], ['customer complaints', 'marcus'], ['ai receptionists', 'tim-hook'], ['product demo call', 'tim-hook'], ['southern sales calls', 'colby'], ['sleep app promo', 'summer'], ['true crime promo', 'jake'], ['quirky commercial', 'nathan'], ['calm customer support', 'marcus'], ['twilio agent', 'joseph'], ['ivr menu', 'marcus'], ['de-escalation', 'marcus'], ['de-escalation for angry users', 'marcus'], ['AI voice agent receptionist for IVR customer support calls', 'marcus'], ['customer service support receptionist agent', 'tim-hook'], ['free ElevenLabs plan support', 'joseph'], ['b2b', 'tim-hook'], ['b2b saas', 'tim-hook'], ['heritage narration', 'colby'], ['serious ivr', 'marcus'], ['free tier support agent', 'joseph'], ['support agent with 1x credits', 'joseph'], ['newsletter to audio', 'marcus'], ['history audiobook', 'colby'], ['horror audiobook', 'jake'], ['game npc dialogue', 'nathan']]) {
+    for (const [useCase, slug] of [['customer support', 'tim-hook'], ['customer service', 'tim-hook'], ['fantasy rpg', 'revenant'], ['southern help desk', 'colby'], ['energetic customer support', 'tim-hook'], ['sales calls', 'tim-hook'], ['product demo', 'tim-hook'], ['support for upset customers', 'marcus'], ['upset callers', 'marcus'], ['customer complaints', 'marcus'], ['ai receptionists', 'tim-hook'], ['product demo call', 'tim-hook'], ['southern sales calls', 'colby'], ['sleep app promo', 'summer'], ['true crime promo', 'dean'], ['quirky commercial', 'nathan'], ['calm customer support', 'marcus'], ['twilio agent', 'joseph'], ['ivr menu', 'marcus'], ['de-escalation', 'marcus'], ['de-escalation for angry users', 'marcus'], ['AI voice agent receptionist for IVR customer support calls', 'marcus'], ['customer service support receptionist agent', 'tim-hook'], ['free ElevenLabs plan support', 'joseph'], ['b2b', 'tim-hook'], ['b2b saas', 'tim-hook'], ['heritage narration', 'colby'], ['serious ivr', 'marcus'], ['free tier support agent', 'joseph'], ['support agent with 1x credits', 'joseph'], ['newsletter to audio', 'marcus'], ['history audiobook', 'colby'], ['horror audiobook', 'dean'], ['game npc dialogue', 'nathan']]) {
       const { voices } = handleJsonRpcMessage({
         jsonrpc: '2.0', id: 99, method: 'tools/call', params: { name: 'match_voices', arguments: { use_case: useCase, limit: 3 } },
       }).result.structuredContent;

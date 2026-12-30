@@ -5,7 +5,7 @@
     "attribution": "ElevenLabs and the ElevenLabs logo are registered trademarks or trademarks of ElevenLabs, Inc. AIVoiceDB is an independent resource. It is not affiliated with, sponsored by, endorsed by, or operated by ElevenLabs.",
     "disclosure": "Independent resource, not affiliated with ElevenLabs. AIVoiceDB creates and promotes some catalog voices and may earn rewards when you use those voices.",
     "cutoffDate": "2026-12-31",
-    "lastVerified": "2026-12-27",
+    "lastVerified": "2026-12-30",
     "officialDefaultsSource": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices",
     "officialLegacySource": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-legacy-voices"
   },
@@ -13,7 +13,7 @@
     {
       "slug": "tim-hook",
       "shortName": "Tim Hook",
-      "fullName": "Tim Hook (Storytelling) - Viral Voice Actor for YouTube Shorts Content Creator Clone",
+      "fullName": "Tim Hook - Viral Energetic Storytelling",
       "voiceId": "apOzcbHULxCnvWfHPd41",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=apOzcbHULxCnvWfHPd41",
       "previewDurationSec": 6.69,
@@ -23,7 +23,7 @@
       "accent": "American",
       "gender": "male",
       "age": "young",
-      "primaryUseCase": "YouTube Shorts, Storytelling, Product Demos & Upbeat AI Agents",
+      "primaryUseCase": "Viral Storytelling, Shorts Hooks & Outbound Voice Agents",
       "styleTags": [
         "excited",
         "punchy",
@@ -31,7 +31,9 @@
         "bright",
         "creator",
         "upbeat",
-        "energetic"
+        "energetic",
+        "viral",
+        "outbound"
       ],
       "categories": [
         "shorts",
@@ -44,8 +46,8 @@
       "addsCount": 4835,
       "chars1y": 21122139,
       "noticePeriodDays": 730,
-      "headline": "Energetic young American voice for Shorts hooks, product demos and upbeat AI agents",
-      "editorialSummary": "Crisp, forward-leaning delivery at 215 WPM with clean consonant attack that cuts through mobile phone speakers and background music beds. The same energy suits product demos, sales calls and upbeat support agents.",
+      "headline": "Viral energetic American voice for Shorts hooks, storytelling, and outbound voice agents",
+      "editorialSummary": "Crisp, forward-leaning delivery at 215 WPM with clean consonant attack that cuts through mobile speakers and music beds. Built for viral Shorts hooks, product demos, and energetic outbound sales voice agents.",
       "vocalNotes": "Bright tenor-baritone register with natural upward emphasis on hook words. Holds cadence tightly without trailing off at sentence ends, minimizing manual edit cuts in CapCut or Premiere.",
       "bestFor": [
         "YouTube Shorts, TikTok, and Instagram Reels story hooks",
@@ -69,12 +71,14 @@
         "style": 0.35,
         "speed": 1.04
       },
-      "creditNote": "Tim Hook uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice."
+      "creditNote": "Tim Hook uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
+      "rateTier": "$0.20 raised (2x credits)",
+      "dec31Safe": true
     },
     {
       "slug": "marcus",
       "shortName": "Marcus",
-      "fullName": "Marcus - Young American Male",
+      "fullName": "Marcus - Conversational Support Agent",
       "voiceId": "egdQA558M1sKeWXK6DIf",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=egdQA558M1sKeWXK6DIf",
       "previewDurationSec": 4.36,
@@ -84,26 +88,29 @@
       "accent": "American",
       "gender": "male",
       "age": "young",
-      "primaryUseCase": "Daily Explainers, Tech/News Narration & Commercials",
+      "primaryUseCase": "AI Support Agents, IVR & Clear Explainers",
       "styleTags": [
         "upbeat",
         "clear",
         "articulate",
-        "motivational",
-        "versatile"
+        "conversational",
+        "support",
+        "ivr",
+        "calm-resolution"
       ],
       "categories": [
+        "agents",
+        "customer-service",
         "explainers",
         "commercial",
-        "agents",
         "storytelling",
         "shorts"
       ],
       "addsCount": 5395,
       "chars1y": 19239004,
       "noticePeriodDays": 730,
-      "headline": "Versatile, upbeat American narrator for explainers, news, and product demos",
-      "editorialSummary": "Studio-clean young American male with crisp diction and energetic forward momentum at 206 WPM. Easily bridges YouTube explainers, commercials, and friendly voice assistants.",
+      "headline": "Clear, conversational American voice for AI customer support, IVR, and daily explainers",
+      "editorialSummary": "Studio-clean young American male with crisp diction and steady resolution at 206 WPM. Built for AI customer support agents, IVR menus, calm call resolution, and product explainers.",
       "vocalNotes": "Clean mid-range projection with zero harsh sibilance. Strikes a rare middle ground: warmer than a robotic news anchor, more polished than casual chat.",
       "bestFor": [
         "Daily tech, finance, and business YouTube explainers",
@@ -124,12 +131,14 @@
         "style": 0.25,
         "speed": 1
       },
-      "creditNote": "Marcus uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice."
+      "creditNote": "Marcus uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
+      "rateTier": "$0.20 raised (2x credits)",
+      "dec31Safe": true
     },
     {
       "slug": "nathan",
       "shortName": "Nathan",
-      "fullName": "Nathan - Funny Nerd Cartoon Character",
+      "fullName": "Nathan - High-Pitched Cartoon Nerd",
       "voiceId": "g2W4HAjKvdW93AmsjsOx",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=g2W4HAjKvdW93AmsjsOx",
       "previewDurationSec": 5.69,
@@ -139,13 +148,17 @@
       "accent": "American",
       "gender": "male",
       "age": "young",
-      "primaryUseCase": "Comedy Animation, Gaming Characters & Quirky Trivia",
+      "primaryUseCase": "Cartoon, Anime, Gaming NPCs & Comedy Sidekicks",
       "styleTags": [
         "nerdy",
         "comedic",
         "animated",
         "expressive",
-        "character"
+        "character",
+        "cartoon",
+        "anime",
+        "npc",
+        "sidekick"
       ],
       "categories": [
         "characters",
@@ -155,8 +168,8 @@
       "addsCount": 7017,
       "chars1y": 10307505,
       "noticePeriodDays": 730,
-      "headline": "Distinctive comedic nerd character built for animation, gaming, and trivia",
-      "editorialSummary": "Instantly recognizable high-pitched comedic character voice at 169 WPM with crisp comedic timing and animated inflection that never muddies words.",
+      "headline": "High-pitched cartoon nerd built for anime, gaming NPCs, and comedy sidekicks",
+      "editorialSummary": "Instantly recognizable high-pitched cartoon character voice at 169 WPM with crisp comedic timing and animated inflection that never muddies dialogue.",
       "vocalNotes": "Bright nasal-forward character timbre with natural question-mark inflections and playful pauses. Stands out immediately in multi-character skits alongside deeper narrators.",
       "bestFor": [
         "Animated YouTube sketches, cartoon sidekicks, and meme explainers",
@@ -174,12 +187,14 @@
         "style": 0.45,
         "speed": 1.02
       },
-      "creditNote": "Nathan uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice."
+      "creditNote": "Nathan uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
+      "rateTier": "$0.20 raised (2x credits)",
+      "dec31Safe": true
     },
     {
       "slug": "colby",
       "shortName": "Colby",
-      "fullName": "Colby - Warm & Friendly Southern Narrator",
+      "fullName": "Colby - Southern Conversational Narrator",
       "voiceId": "XXxEgZQUteXm4aqJs5PQ",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=XXxEgZQUteXm4aqJs5PQ",
       "previewDurationSec": 6.11,
@@ -189,25 +204,27 @@
       "accent": "American Southern",
       "gender": "male",
       "age": "young",
-      "primaryUseCase": "Warm Southern Storytelling, History & Mentor Narration",
+      "primaryUseCase": "Southern Narration, Audiobooks & Regional AI Receptionists",
       "styleTags": [
         "southern",
         "warm",
-        "wise",
+        "conversational",
         "grounded",
-        "storyteller"
+        "storyteller",
+        "receptionist"
       ],
       "categories": [
         "southern",
         "storytelling",
         "audiobooks",
-        "documentary"
+        "documentary",
+        "agents"
       ],
       "addsCount": 1004,
       "chars1y": 1011086,
       "noticePeriodDays": 730,
-      "headline": "Warm, grounded Southern narrator with fireside storytelling authority",
-      "editorialSummary": "Unrushed, resonant Southern American storyteller at 177 WPM, with authentic warmth without caricature, built for Americana documentaries, Western fiction, and mentor narration.",
+      "headline": "Warm Southern conversational narrator for audiobooks, documentaries, and regional AI receptionists",
+      "editorialSummary": "Unrushed, resonant Southern American storyteller at 177 WPM with authentic warmth and zero caricature, built for conversational narration, audiobooks, and warm regional AI receptionists.",
       "vocalNotes": "Smooth lower-mid warmth with subtle Southern vowels and natural phrasing pauses. Delivers wisdom and sincerity cleanly over acoustic or documentary scores.",
       "bestFor": [
         "Americana documentaries, ranch/outdoor brands, and regional history",
@@ -227,7 +244,9 @@
         "style": 0.25,
         "speed": 0.97
       },
-      "creditNote": "Colby uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice."
+      "creditNote": "Colby uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
+      "rateTier": "$0.20 raised (2x credits)",
+      "dec31Safe": true
     },
     {
       "slug": "joseph",
@@ -280,12 +299,15 @@
         "similarityBoost": 0.78,
         "style": 0.15,
         "speed": 1
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     },
     {
       "slug": "jake",
       "shortName": "Jake",
-      "fullName": "Jake - Deep, Calm, Dark",
+      "fullName": "Jake - Deep, Smooth, Dramatic",
       "voiceId": "ev2kMR9ZJZZsemuogS5u",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=ev2kMR9ZJZZsemuogS5u",
       "previewDurationSec": 5.28,
@@ -295,13 +317,16 @@
       "accent": "American",
       "gender": "male",
       "age": "middle_aged",
-      "primaryUseCase": "Dark Narration, True Crime, Mystery & Thriller Audiobooks",
+      "primaryUseCase": "Dramatic Audiobooks, AI Film & Long-Form Narration",
       "styleTags": [
         "deep",
         "smooth",
         "dramatic",
         "dark",
-        "cinematic"
+        "cinematic",
+        "trailers",
+        "scifi",
+        "fantasy"
       ],
       "categories": [
         "dark",
@@ -312,13 +337,13 @@
       "addsCount": 26069,
       "chars1y": 84331918,
       "noticePeriodDays": 730,
-      "headline": "Deep, velvet-smooth baritone for true crime, thrillers, and dark documentaries",
-      "editorialSummary": "Trusted by 26K+ creators with 84M+ annual characters. Controlled, resonant baritone that delivers suspense without cartoonish growling.",
-      "vocalNotes": "Rich chest resonance with poised dramatic pauses. Holds listener focus across 40-minute documentary scripts and full-length thrillers. A natural paid upgrade for retiring Brian and George.",
+      "headline": "Deep, smooth, dramatic baritone for audiobooks, AI film trailers, and fantasy or sci-fi",
+      "editorialSummary": "Trusted by 26K+ creators with 84M+ annual characters. Controlled, velvet-smooth dramatic baritone for long-form audiobooks, AI film trailers, fantasy, sci-fi, and dark suspense.",
+      "vocalNotes": "Rich chest resonance with poised dramatic pauses. Holds listener focus across 40-minute documentary scripts, AI films, and full-length thrillers. A natural paid upgrade for retiring Brian and George.",
       "bestFor": [
-        "True crime, unsolved mysteries, and dark history YouTube documentaries",
-        "Thriller, noir, and suspense audiobooks",
-        "Cinematic game trailers and dramatic brand films"
+        "Dramatic audiobooks, fantasy, and sci-fi long-form narration",
+        "AI film trailers, cinematic intros, and dramatic brand films",
+        "True crime, unsolved mysteries, and dark history documentaries"
       ],
       "skipFor": [
         "Cheerful kids content, comedy skits, or breezy lifestyle vlogs",
@@ -330,7 +355,10 @@
         "similarityBoost": 0.82,
         "style": 0.3,
         "speed": 0.96
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     },
     {
       "slug": "don",
@@ -379,7 +407,10 @@
         "similarityBoost": 0.8,
         "style": 0.2,
         "speed": 1
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     },
     {
       "slug": "miles",
@@ -428,7 +459,10 @@
         "similarityBoost": 0.8,
         "style": 0.28,
         "speed": 1
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     },
     {
       "slug": "logan",
@@ -477,7 +511,10 @@
         "similarityBoost": 0.8,
         "style": 0.2,
         "speed": 0.99
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     },
     {
       "slug": "nolan",
@@ -526,7 +563,10 @@
         "similarityBoost": 0.82,
         "style": 0.35,
         "speed": 1
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     },
     {
       "slug": "revenant",
@@ -575,12 +615,15 @@
         "similarityBoost": 0.8,
         "style": 0.32,
         "speed": 0.96
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     },
     {
       "slug": "dean",
       "shortName": "Dean",
-      "fullName": "Dean - Low, Raspy, Dark",
+      "fullName": "Dean - Dark True Crime & Horror Narrator",
       "voiceId": "5OIl3MClvHTQsNIdLybn",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=5OIl3MClvHTQsNIdLybn",
       "previewDurationSec": 6.5,
@@ -590,13 +633,16 @@
       "accent": "American",
       "gender": "male",
       "age": "middle_aged",
-      "primaryUseCase": "Horror, Noir Mystery & Gritty Dark Narration",
+      "primaryUseCase": "Dark True Crime, Horror & Suspense Narration",
       "styleTags": [
         "low",
         "raspy",
         "dark",
         "gritty",
-        "suspense"
+        "suspense",
+        "true-crime",
+        "horror",
+        "creepypasta"
       ],
       "categories": [
         "dark",
@@ -606,13 +652,13 @@
       "addsCount": 7797,
       "chars1y": 16697840,
       "noticePeriodDays": 730,
-      "headline": "Slow, raspy low baritone (157 WPM) built for horror, noir, and mystery",
-      "editorialSummary": "Grittier and slower than Jake. Brings natural gravelly texture at 157 WPM for late-night horror, creepy pasta, and detective noir.",
+      "headline": "Low, raspy baritone (157 WPM) built for dark true crime, horror, and creepypasta",
+      "editorialSummary": "Deliberate 157 WPM gravelly delivery built for dark true crime documentaries, horror narration, creepypasta, and eerie suspense without losing clarity on quiet lines.",
       "vocalNotes": "Distinct low vocal grit that evokes smoky mystery narration without losing intelligibility on quiet lines.",
       "bestFor": [
-        "Horror narration, creepypasta, and eerie late-night mystery channels",
-        "Detective noir fiction and gritty character monologues",
-        "Gritty upgrade option for retiring Callum or Brian defaults"
+        "Dark true crime documentaries and cold-case investigations",
+        "Horror narration, creepypasta, and late-night suspense channels",
+        "Detective noir fiction and gritty upgrade for retiring Callum or Brian defaults"
       ],
       "skipFor": [
         "Bright consumer ads, corporate onboarding, or cheerful explainers"
@@ -623,7 +669,10 @@
         "similarityBoost": 0.82,
         "style": 0.28,
         "speed": 0.95
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     },
     {
       "slug": "wesley",
@@ -672,12 +721,15 @@
         "similarityBoost": 0.8,
         "style": 0.25,
         "speed": 0.99
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     },
     {
       "slug": "aries",
       "shortName": "Aries",
-      "fullName": "Aries - Epic",
+      "fullName": "Aries - Action Movie & Sci-Fi Narrator",
       "voiceId": "CJgwg9MvsyDQ2txugmDS",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=CJgwg9MvsyDQ2txugmDS",
       "previewDurationSec": 6.69,
@@ -687,32 +739,35 @@
       "accent": "American",
       "gender": "male",
       "age": "young",
-      "primaryUseCase": "Stoic Essays, Educational Explainers & Inspiring Narration",
+      "primaryUseCase": "AI Movies, Sci-Fi Trailers & Action Narration",
       "styleTags": [
-        "clear",
-        "calm",
-        "youthful",
-        "steady",
-        "inspirational"
+        "epic",
+        "action",
+        "scifi",
+        "cinematic",
+        "heroic",
+        "trailers",
+        "steady"
       ],
       "categories": [
-        "explainers",
         "storytelling",
+        "gaming",
+        "explainers",
         "documentary"
       ],
       "addsCount": 4351,
       "chars1y": 25606432,
       "noticePeriodDays": 730,
-      "headline": "Steady, composed HQ narrator (25.6M chars/yr) for philosophy and education",
-      "editorialSummary": "Poised, crisp young American male with steady emotional control. Excels on stoic philosophy, self-improvement essays, and structured e-learning courses.",
-      "vocalNotes": "Clean articulation with calm authority. Avoids shouty hype while keeping brisk, engaging flow.",
+      "headline": "Heroic, steady HQ narrator (25.6M chars/yr) for AI movies, trailers, and sci-fi action",
+      "editorialSummary": "Poised, crisp young American male with commanding control at 215 WPM. Built for AI movies, sci-fi trailers, action voice acting, and heroic protagonist narration.",
+      "vocalNotes": "Clean articulation with steady dramatic authority. Cuts cleanly over orchestral and synth trailer scores without shouty distortion.",
       "bestFor": [
-        "Philosophy, stoicism, and thoughtful self-improvement YouTube essays",
-        "E-learning lessons and structured educational modules",
-        "Calm motivational reels with ambient piano beds"
+        "AI movies, sci-fi short films, and cinematic action trailers",
+        "Heroic protagonist voice acting and game campaign openers",
+        "Stoic philosophy essays and dramatic motivational edits"
       ],
       "skipFor": [
-        "Slapstick comedy or heavy gritty horror"
+        "Slapstick comedy or quiet whispering ASMR"
       ],
       "recommendedSettings": {
         "model": "eleven_v4",
@@ -720,12 +775,15 @@
         "similarityBoost": 0.8,
         "style": 0.22,
         "speed": 0.98
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     },
     {
       "slug": "seth",
       "shortName": "Seth",
-      "fullName": "Seth - Deep, Sharp, Persuasive",
+      "fullName": "Seth - Persuasive Documentary Narrator",
       "voiceId": "vubqaTMOTgKEEb0c70n1",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=vubqaTMOTgKEEb0c70n1",
       "previewDurationSec": 6.09,
@@ -735,29 +793,31 @@
       "accent": "American",
       "gender": "male",
       "age": "middle_aged",
-      "primaryUseCase": "B2B Sales, Executive Briefings & Business Documentaries",
+      "primaryUseCase": "Documentaries, History & Business Explainers",
       "styleTags": [
         "deep",
         "sharp",
         "persuasive",
+        "documentary",
+        "history",
         "executive",
         "authoritative"
       ],
       "categories": [
-        "commercial",
         "documentary",
-        "explainers"
+        "explainers",
+        "commercial"
       ],
       "addsCount": 1709,
       "chars1y": 3367465,
       "noticePeriodDays": 730,
-      "headline": "Sharp, executive baritone for B2B pitches, finance essays, and documentaries",
-      "editorialSummary": "Composed, persuasive middle-aged American male at 177 WPM. Built for high-trust boardroom explainers, finance documentaries, and luxury brand reads.",
-      "vocalNotes": "Surgical consonant precision paired with low vocal weight. Commands attention without raising volume.",
+      "headline": "Sharp, persuasive documentary narrator for history essays and business explainers",
+      "editorialSummary": "Composed, persuasive middle-aged American male at 177 WPM. Built for documentaries, history channels, investigative essays, and business or finance explainers.",
+      "vocalNotes": "Surgical consonant precision paired with low vocal weight. Commands attention across 20-minute documentary arcs without raising volume.",
       "bestFor": [
-        "B2B SaaS executive decks, VSLs, and investor explainers",
-        "Finance, geopolitics, and business-history YouTube documentaries",
-        "Authoritative training and compliance narration"
+        "History documentaries, investigative essays, and mini-docs",
+        "Business, finance, and geopolitics explainer channels",
+        "B2B executive decks, VSLs, and authoritative training narration"
       ],
       "skipFor": [
         "Youthful TikTok slang or playful cartoon voices"
@@ -768,12 +828,15 @@
         "similarityBoost": 0.82,
         "style": 0.2,
         "speed": 0.98
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     },
     {
       "slug": "summer",
       "shortName": "Summer",
-      "fullName": "Summer - Pro Whispering ASMR",
+      "fullName": "Summer - Soft Sleep & Whispering ASMR",
       "voiceId": "AKwz5NMYNqYa2epAwn6M",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=AKwz5NMYNqYa2epAwn6M",
       "previewDurationSec": 10.06,
@@ -783,13 +846,15 @@
       "accent": "American",
       "gender": "female",
       "age": "young",
-      "primaryUseCase": "ASMR, Sleep Stories & Guided Meditation",
+      "primaryUseCase": "Sleep Stories, Whispering ASMR & Guided Meditation",
       "styleTags": [
         "whisper",
         "asmr",
+        "sleep",
         "soothing",
         "calm",
-        "intimate"
+        "intimate",
+        "meditation"
       ],
       "categories": [
         "asmr",
@@ -798,13 +863,13 @@
       "addsCount": 1964,
       "chars1y": 1219547,
       "noticePeriodDays": 730,
-      "headline": "Close-mic female ASMR whisper voice (125 WPM) for sleep and relaxation",
-      "editorialSummary": "Genuine intimate whisper register at 125 WPM, with unhurried breaths and soft consonants tailored for sleep stories, mindfulness apps, and ASMR channels.",
+      "headline": "Soft female whisper voice (125 WPM) for sleep stories, ASMR, and guided meditation",
+      "editorialSummary": "Genuine intimate whisper register at 125 WPM, with unhurried breaths and soft consonants tailored for sleep stories, whispering ASMR, guided meditation, and gentle storytelling.",
       "vocalNotes": "True whispered phonation rather than just quiet speaking. Keeps gentle, even proximity without sharp mouth clicks.",
       "bestFor": [
         "Sleep stories, bedtime podcasts, and guided meditation apps",
-        "ASMR relaxation channels and calming affirmation videos",
-        "Soft atmospheric intros or gentle inner-monologue scenes"
+        "Whispering ASMR relaxation channels and calming affirmations",
+        "Gentle late-night storytelling and soft atmospheric intros"
       ],
       "skipFor": [
         "Phone support agents, loud ads, or fast-paced explainers"
@@ -815,7 +880,10 @@
         "similarityBoost": 0.85,
         "style": 0.15,
         "speed": 0.92
-      }
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null
     }
   ],
   "retiringVoices": [

@@ -202,6 +202,7 @@ export function matchVoices(query) {
     } else if (lively && (demo || energy)) {
       if (v.slug === 'tim-hook') score += 100;
     }
+    if (phone && v.slug === 'summer' && !/\b(asmr|whisper|sleep|meditation)\b/.test(qText)) score -= 250;
     if (calm && v.slug === 'tim-hook' && !/\btim\b/.test(qText)) score -= 400;
     if (lively && !standardRate && /\bb2b\b/.test(qText)) {
       if (v.slug === 'tim-hook') score += 100;
@@ -214,13 +215,18 @@ export function matchVoices(query) {
     }
     if (/\b(audiobooks?|epub|ebooks?|documentar(y|ies)|history|memoirs?|biograph(y|ies))\b/.test(qText) && !/\b(dark|crime|mystery|thriller|horror|noir|fantasy|sleep|asmr)\b/.test(qText)) {
       if (v.slug === 'colby') score += 70;
+      if (v.slug === 'seth') score += 62;
       if (v.slug === 'don') score += 30;
+    }
+    if (/\b(movies?|films?|trailers?|sci-?fi|action|heroic|protagonist|cinematic)\b/.test(qText)) {
+      if (v.slug === 'aries') score += 68;
+      if (v.slug === 'jake') score += 48;
     }
     if (/\b(explainer|news|tech|saas|commercial|faceless)\b/.test(qText) || (tokens.includes('youtube') && !/\bshorts?\b/.test(qText))) {
       if (v.slug === 'marcus') score += 42;
-      if (v.slug === 'tim-hook' || v.slug === 'don') score += 24;
+      if (v.slug === 'tim-hook' || v.slug === 'seth' || v.slug === 'don') score += 24;
     }
-    if (/\b(nerd|nerdy|quirky|cartoon|comedy|funny|animation|npcs?|meme|game|gaming)\b/.test(qText)) {
+    if (/\b(nerd|nerdy|quirky|cartoon|anime|sidekick|comedy|funny|animation|npcs?|meme|game|gaming)\b/.test(qText)) {
       if (v.slug === 'nathan') score += 48;
       if (v.slug === 'nolan') score += 32;
       if (v.slug === 'revenant') score += 18;
@@ -229,9 +235,9 @@ export function matchVoices(query) {
       if (v.slug === 'colby') score += 50;
       if (v.slug === 'wesley') score += 32;
     }
-    if (/\b(dark|crime|true|mystery|thriller|horror|noir|brian|deep)\b/.test(qText)) {
+    if (/\b(dark|crime|true|mystery|thriller|horror|creepypasta|noir|brian|deep)\b/.test(qText)) {
+      if (v.slug === 'dean') score += 52;
       if (v.slug === 'jake') score += 46;
-      if (v.slug === 'dean') score += 34;
       if (v.slug === 'colby' || v.slug === 'revenant') score += 20;
     }
     if (/\b(asmr|whisper|sleep|meditation|female)\b/.test(qText) || (/\bcalm\b/.test(qText) && !phone)) {
