@@ -80,10 +80,10 @@ test('all 8 tools and both resources execute 100% offline with globalThis.fetch 
       params: { name: 'route_voice', arguments: { use_case: 'support', platform: 'vapi' } },
     });
     assert.equal(routeGood.result.isError, false);
-    assert.equal(routeGood.result.structuredContent.primary.slug, 'marcus');
+    assert.equal(routeGood.result.structuredContent.primary.slug, 'tim-hook');
     assert.equal(routeGood.result.structuredContent.dec_31_safe, true);
     assert.ok(routeGood.result.structuredContent.official_infinity_fallback.voice_id);
-    assert.ok(routeGood.result.structuredContent.snippet.includes('egdQA558M1sKeWXK6DIf'));
+    assert.ok(routeGood.result.structuredContent.snippet.includes('apOzcbHULxCnvWfHPd41'));
 
     const routeTwilio = handleJsonRpcMessage({
       jsonrpc: '2.0',
@@ -295,6 +295,6 @@ test('stdio child process handles full MCP lifecycle, all 8 tools, unknown tool,
   assert.equal(byId.get(3)?.result?.tools?.length, 8);
   assert.equal(byId.get(4)?.result?.structuredContent?.hits?.[0]?.officialReplacementId, 'OZ0L6eISlOejga3XjDFt');
   assert.equal(byId.get(5)?.error?.code, -32601);
-  assert.equal(byId.get(6)?.result?.structuredContent?.primary?.slug, 'marcus');
+  assert.equal(byId.get(6)?.result?.structuredContent?.primary?.slug, 'tim-hook');
   assert.equal(byId.get(null)?.error?.code, -32700);
 });

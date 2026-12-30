@@ -43,10 +43,10 @@ const PHONE_USE_CASES = new Set(['support', 'receptionist', 'sales', 'ivr']);
 const EXTRA_CREDIT_SLUGS = new Set(['tim-hook', 'marcus', 'nathan', 'colby']);
 
 const USE_CASE_ROUTES = {
-  support: { order: ['marcus', 'tim-hook', 'colby', 'joseph', 'logan'], infinitySlug: 'eric', model: 'eleven_flash_v2_5' },
-  receptionist: { order: ['tim-hook', 'marcus', 'colby', 'joseph', 'logan'], infinitySlug: 'eric', model: 'eleven_flash_v2_5' },
-  sales: { order: ['tim-hook', 'marcus', 'colby', 'miles', 'joseph'], infinitySlug: 'liam', model: 'eleven_flash_v2_5' },
-  ivr: { order: ['marcus', 'colby', 'joseph', 'logan', 'seth'], infinitySlug: 'eric', model: 'eleven_flash_v2_5' },
+  support: { order: ['tim-hook', 'marcus', 'colby', 'logan', 'miles'], infinitySlug: 'eric', model: 'eleven_flash_v2_5' },
+  receptionist: { order: ['tim-hook', 'marcus', 'colby', 'logan', 'miles'], infinitySlug: 'eric', model: 'eleven_flash_v2_5' },
+  sales: { order: ['tim-hook', 'marcus', 'colby', 'miles', 'logan'], infinitySlug: 'liam', model: 'eleven_flash_v2_5' },
+  ivr: { order: ['marcus', 'colby', 'tim-hook', 'logan', 'seth'], infinitySlug: 'eric', model: 'eleven_flash_v2_5' },
   shorts: { order: ['tim-hook', 'miles', 'marcus', 'nathan', 'aries'], infinitySlug: 'liam', model: 'eleven_v4' },
   storytelling: { order: ['tim-hook', 'colby', 'don', 'miles', 'jake'], infinitySlug: 'roger', model: 'eleven_v4' },
   true_crime: { order: ['dean', 'jake', 'seth', 'colby', 'don'], infinitySlug: 'brian', model: 'eleven_v4' },
@@ -79,7 +79,7 @@ function serializeRouteVoice(v, modelOverride) {
     page_url: `${META.url}/voices/${v.slug}`,
     measured_wpm: v.measuredWpm,
     rate_tier: usesExtraCredits(v.slug) ? '2x' : '1x',
-    rate_label: v.rateTier ?? (usesExtraCredits(v.slug) ? '$0.20 raised (2x credits)' : '$0.10 standard (1x credits)'),
+    rate_label: v.rateTier ?? (usesExtraCredits(v.slug) ? '2x credits' : '1x standard'),
     accent: v.accent,
     gender: v.gender,
     verified_languages: v.verifiedLanguages ?? ['en'],
@@ -226,13 +226,18 @@ export function routeVoice(raw = {}) {
       'don',
       ...slugs.filter((s) => !['joseph', 'logan', 'wesley', 'miles', 'don'].includes(s)),
     ];
+  } else if (query.tier === '1x' && PHONE_USE_CASES.has(query.use_case)) {
+    // Joseph is the pick for phone work on standard 1x credits.
+    slugs = ['joseph', ...slugs];
   }
 
   const allRest = VOICES.map((v) => v.slug).filter((s) => !slugs.includes(s));
   const ordered = [...slugs, ...allRest].map((s) => VOICE_BY_SLUG.get(s)).filter(Boolean);
 
   const filtered = ordered.filter((v) => {
-    if (PHONE_USE_CASES.has(query.use_case) && v.slug === 'summer') return false;
+    if (PHONE_USE_CASES.has(query.use_case) && ['summer', 'nathan'].includes(v.slug)) return false;
+    // Joseph is only a pick for phone work on Twilio Conversation Relay or standard 1x credits.
+    if (v.slug === 'joseph' && !(PHONE_USE_CASES.has(query.use_case) && (query.platform === 'twilio' || query.tier === '1x'))) return false;
     if (query.tier === '1x' && usesExtraCredits(v.slug)) return false;
     if (query.tier === '2x' && !usesExtraCredits(v.slug)) return false;
     if (query.language && !(v.verifiedLanguages ?? ['en']).includes(query.language)) return false;

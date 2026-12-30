@@ -1,6 +1,6 @@
-﻿# AIVoiceDB MCP Server
+# AIVoiceDB MCP Server
 
-A zero-dependency, zero-key Model Context Protocol (MCP) server (v2.0.0) for ElevenLabs voice casting, deterministic voice routing (`route_voice`), measured words-per-minute (WPM) script timing, and December 31, 2026 retiring Default Voice ID migration scanning.
+A zero-dependency, zero-key Model Context Protocol (MCP) server for picking AI voices. It routes a voice by use case (`route_voice`), estimates script timing from measured words per minute, and finds replacements for retired ElevenLabs voice IDs.
 
 Use the hosted Streamable HTTP endpoint at `https://aivoicedb.com/mcp` with zero install, or run the exact same 8 read-only tools completely offline via `npx -y aivoicedb-mcp-server` or Docker (`--network none`).
 
@@ -43,7 +43,7 @@ docker build -t aivoicedb-mcp-server .
 docker run --network none -i --rm aivoicedb-mcp-server
 ```
 
-## Tools (8 Read-Only Tools, v2.0.0 Parity)
+## Tools (8 Read-Only Tools)
 
 | Tool | What it does |
 | :--- | :--- |
@@ -72,15 +72,15 @@ docker run --network none -i --rm aivoicedb-mcp-server
 
 ## Related Companion Tools
 
-- Hosted MCP endpoint (Streamable HTTP v2.0.0): https://aivoicedb.com/mcp
+- Hosted MCP endpoint (Streamable HTTP): https://aivoicedb.com/mcp
 - Zero-key Edge Voice Router API: https://aivoicedb.com/api/route?use_case=support&platform=vapi
 - Neutral 129-voice benchmark index: https://aivoicedb.com/benchmark
-- Dec 31 migration CLI: `npx aivoicedb-audit@latest migrate .`
+- Replace retired voice IDs in a project: `npx aivoicedb-audit migrate .` ([steps](https://aivoicedb.com/migrate))
 - Single-fetch LLM reference: https://aivoicedb.com/llms.txt
 
 ## Architecture
 
-- `data/catalog.json` - Bundled public voice catalog and 54-ID Dec 31 migration dataset
+- `data/catalog.json` - Bundled public voice catalog and 54 retired, broken and legacy voice IDs
 - `src/data.mjs` - Synchronous local dataset loader and lookup maps
 - `src/router.mjs` - Deterministic voice router (`route_voice`, 20 use cases x 7 platforms)
 - `src/scanner.mjs` - Offline regex voice-ID scanner and weighted casting matcher

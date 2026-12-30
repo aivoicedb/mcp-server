@@ -72,7 +72,7 @@
         "speed": 1.04
       },
       "creditNote": "Tim Hook uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
-      "rateTier": "$0.20 raised (2x credits)",
+      "rateTier": "2x credits",
       "dec31Safe": true,
       "verifiedLanguages": [
         "ar",
@@ -109,7 +109,7 @@
         "conversational",
         "support",
         "ivr",
-        "calm-resolution"
+        "issue-resolution"
       ],
       "categories": [
         "agents",
@@ -123,7 +123,7 @@
       "chars1y": 19239004,
       "noticePeriodDays": 730,
       "headline": "Clear, conversational American voice for AI customer support, IVR, and daily explainers",
-      "editorialSummary": "Studio-clean young American male with crisp diction and steady resolution at 206 WPM. Built for AI customer support agents, IVR menus, calm call resolution, and product explainers.",
+      "editorialSummary": "Studio-clean young American male with crisp diction and steady resolution at 206 WPM. Built for AI customer support agents, IVR menus, troubleshooting calls, and product explainers.",
       "vocalNotes": "Clean mid-range projection with zero harsh sibilance. Strikes a rare middle ground: warmer than a robotic news anchor, more polished than casual chat.",
       "bestFor": [
         "Daily tech, finance, and business YouTube explainers",
@@ -145,7 +145,7 @@
         "speed": 1
       },
       "creditNote": "Marcus uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
-      "rateTier": "$0.20 raised (2x credits)",
+      "rateTier": "2x credits",
       "dec31Safe": true,
       "verifiedLanguages": [
         "ar",
@@ -213,7 +213,7 @@
         "speed": 1.02
       },
       "creditNote": "Nathan uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
-      "rateTier": "$0.20 raised (2x credits)",
+      "rateTier": "2x credits",
       "dec31Safe": true,
       "verifiedLanguages": [
         "ar",
@@ -287,7 +287,7 @@
         "speed": 0.97
       },
       "creditNote": "Colby uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
-      "rateTier": "$0.20 raised (2x credits)",
+      "rateTier": "2x credits",
       "dec31Safe": true,
       "verifiedLanguages": [
         "en"
