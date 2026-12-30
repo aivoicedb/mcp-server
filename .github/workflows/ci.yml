@@ -15,7 +15,7 @@ jobs:
           node-version: "22"
       - name: Run standalone offline unit and stdio tests
         run: npm test
-      - name: Build Docker image and verify all 7 MCP tools with --network none
+      - name: Build Docker image and verify all 8 MCP tools with --network none
         run: |
           docker build -t aivoicedb-mcp-server .
           node -e '
@@ -31,14 +31,15 @@ jobs:
               {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"check_deprecated_voice_ids","arguments":{"text":"hpp4J3VqNfWAUOO0d1Us pNInz6obpgDQGcFmaJgB nPczCjzI2devNBz1zQrb"}}},
               {"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"get_dec31_replacement","arguments":{"name_or_id":"Brian"}}},
               {"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"estimate_script_duration","arguments":{"word_count":150,"target_seconds":45}}},
-              {"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"plan_voice_integration","arguments":{"platform":"vapi","source_id":"EXAVITQu4vr4xnSDxMaL"}}}
+              {"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"plan_voice_integration","arguments":{"platform":"vapi","source_id":"EXAVITQu4vr4xnSDxMaL"}}},
+              {"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"route_voice","arguments":{"use_case":"support"}}}
             ];
             const out = execSync("docker run --network none -i --rm aivoicedb-mcp-server", {
               input: reqs.map(r => JSON.stringify(r)).join("\n") + "\n",
               encoding: "utf8"
             });
             const byId = new Map(out.trim().split("\n").map(l => JSON.parse(l)).map(m => [m.id, m]));
-            if (byId.get(2).result.tools.length !== 7) throw new Error("Expected 7 tools");
+            if (byId.get(2).result.tools.length !== 8) throw new Error("Expected 8 tools");
             if (byId.get(3).result.structuredContent.count < 3) throw new Error("browse_voices failed");
             if (byId.get(4).result.structuredContent.voices[0].slug !== "tim-hook") throw new Error("match_voices failed");
             if (byId.get(5).result.structuredContent.voice.voice_id !== "egdQA558M1sKeWXK6DIf") throw new Error("get_voice good failed");
@@ -47,5 +48,6 @@ jobs:
             if (byId.get(8).result.structuredContent.official_infinity_replacement.voice_id !== "8dEUmyPMdDdK91vboYih") throw new Error("get_dec31_replacement failed");
             if (byId.get(9).result.structuredContent.words !== 150) throw new Error("estimate_script_duration failed");
             if (byId.get(10).result.structuredContent.candidates[0].voice_id !== "OZ0L6eISlOejga3XjDFt") throw new Error("plan_voice_integration failed");
-            console.log("DOCKER --network none ALL 7 TOOLS + NEGATIVE CONTROLS PASSED");
+            if (byId.get(11).result.structuredContent.primary.slug !== "tim-hook") throw new Error("route_voice failed");
+            console.log("DOCKER --network none ALL 8 TOOLS + NEGATIVE CONTROLS PASSED");
           '
