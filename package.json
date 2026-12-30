@@ -1,12 +1,33 @@
 ﻿{
   "name": "aivoicedb-mcp-server",
   "version": "2.0.0",
-  "description": "Standalone offline Model Context Protocol (MCP) server for ElevenLabs voice casting, measured WPM pacing, and December 31, 2026 Default Voice ID migration scanning.",
+  "description": "Zero-key MCP server (v2.0.0, 8 read-only tools including route_voice) for ElevenLabs voice casting, WPM timing, and Dec 31, 2026 voice ID migration scanning. Runs offline via stdio or remotely at https://aivoicedb.com/mcp.",
   "type": "module",
   "license": "MIT",
   "bin": {
     "aivoicedb-mcp-server": "./src/index.mjs"
   },
+  "files": [
+    "src",
+    "data",
+    "README.md",
+    "LICENSE",
+    "llms-install.md"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "elevenlabs",
+    "voice-ai",
+    "tts",
+    "vapi",
+    "retell",
+    "livekit",
+    "pipecat",
+    "twilio",
+    "n8n",
+    "aivoicedb"
+  ],
   "scripts": {
     "start": "node src/index.mjs",
     "test": "node --test test/server.test.mjs"
@@ -18,5 +39,5 @@
     "type": "git",
     "url": "https://github.com/aivoicedb/mcp-server.git"
   },
-  "homepage": "https://aivoicedb.com/mcp"
+  "homepage": "https://aivoicedb.com"
 }

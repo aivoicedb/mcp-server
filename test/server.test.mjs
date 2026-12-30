@@ -45,7 +45,7 @@ test('bundled dataset contains 16 catalog voices and 53 unique migration/legacy 
   const allowedKeys = new Set([
     'slug', 'shortName', 'fullName', 'voiceId', 'shareUrl', 'previewDurationSec', 'previewTranscript',
     'measuredWpm', 'qualityTier', 'accent', 'gender', 'age', 'primaryUseCase', 'styleTags', 'categories',
-    'addsCount', 'chars1y', 'noticePeriodDays', 'headline', 'editorialSummary', 'vocalNotes', 'bestFor',
+    'addsCount', 'chars1y', 'noticePeriodDays', 'verifiedLanguages', 'headline', 'editorialSummary', 'vocalNotes', 'bestFor',
     'skipFor', 'recommendedSettings', 'creditNote', 'rateTier', 'dec31Safe',
   ]);
   assert.equal(VOICES.length, 16);
@@ -64,13 +64,45 @@ test('bundled dataset contains 16 catalog voices and 53 unique migration/legacy 
   assert.equal(uniqueIds.size, 53);
 });
 
-test('all 7 tools and both resources execute 100% offline with globalThis.fetch disabled', () => {
+test('all 8 tools and both resources execute 100% offline with globalThis.fetch disabled', () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = () => {
     throw new Error('Network calls are forbidden in standalone offline MCP server');
   };
   try {
-    assert.equal(TOOLS.length, 7);
+    assert.equal(TOOLS.length, 8);
+
+    // 0. route_voice (known-good support/vapi, twilio 1x, max_wpm, and known-bad invalid use_case)
+    const routeGood = handleJsonRpcMessage({
+      jsonrpc: '2.0',
+      id: 100,
+      method: 'tools/call',
+      params: { name: 'route_voice', arguments: { use_case: 'support', platform: 'vapi' } },
+    });
+    assert.equal(routeGood.result.isError, false);
+    assert.equal(routeGood.result.structuredContent.primary.slug, 'marcus');
+    assert.equal(routeGood.result.structuredContent.dec_31_safe, true);
+    assert.ok(routeGood.result.structuredContent.official_infinity_fallback.voice_id);
+    assert.ok(routeGood.result.structuredContent.snippet.includes('egdQA558M1sKeWXK6DIf'));
+
+    const routeTwilio = handleJsonRpcMessage({
+      jsonrpc: '2.0',
+      id: 101,
+      method: 'tools/call',
+      params: { name: 'route_voice', arguments: { use_case: 'support', platform: 'twilio', tier: '1x' } },
+    });
+    assert.equal(routeTwilio.result.isError, false);
+    assert.equal(routeTwilio.result.structuredContent.primary.slug, 'joseph');
+    assert.equal(routeTwilio.result.structuredContent.primary.rate_tier, '1x');
+
+    const routeBad = handleJsonRpcMessage({
+      jsonrpc: '2.0',
+      id: 102,
+      method: 'tools/call',
+      params: { name: 'route_voice', arguments: { use_case: 'invalid_case' } },
+    });
+    assert.equal(routeBad.result.isError, true);
+    assert.match(routeBad.result.structuredContent.error, /Unsupported use_case/i);
 
     // 1. browse_voices
     const browse = handleJsonRpcMessage({
@@ -245,7 +277,7 @@ test('all 7 tools and both resources execute 100% offline with globalThis.fetch 
   }
 });
 
-test('stdio child process handles full MCP lifecycle, all 7 tools, unknown tool, and malformed JSON', async () => {
+test('stdio child process handles full MCP lifecycle, all 8 tools, unknown tool, and malformed JSON', async () => {
   const responses = await runStdioSession([
     { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1.0.0' } } },
     { jsonrpc: '2.0', method: 'notifications/initialized' },
@@ -253,14 +285,16 @@ test('stdio child process handles full MCP lifecycle, all 7 tools, unknown tool,
     { jsonrpc: '2.0', id: 3, method: 'tools/list', params: {} },
     { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'check_deprecated_voice_ids', arguments: { text: 'EXAVITQu4vr4xnSDxMaL' } } },
     { jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'does_not_exist', arguments: {} } },
+    { jsonrpc: '2.0', id: 6, method: 'tools/call', params: { name: 'route_voice', arguments: { use_case: 'support', platform: 'vapi' } } },
     '{not-valid-json',
   ]);
 
   const byId = new Map(responses.map((m) => [m.id, m]));
   assert.equal(byId.get(1)?.result?.serverInfo?.name, 'aivoicedb-mcp-server');
   assert.deepEqual(byId.get(2)?.result, {});
-  assert.equal(byId.get(3)?.result?.tools?.length, 7);
+  assert.equal(byId.get(3)?.result?.tools?.length, 8);
   assert.equal(byId.get(4)?.result?.structuredContent?.hits?.[0]?.officialReplacementId, 'OZ0L6eISlOejga3XjDFt');
   assert.equal(byId.get(5)?.error?.code, -32601);
+  assert.equal(byId.get(6)?.result?.structuredContent?.primary?.slug, 'marcus');
   assert.equal(byId.get(null)?.error?.code, -32700);
 });

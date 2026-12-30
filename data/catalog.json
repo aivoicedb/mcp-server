@@ -73,7 +73,20 @@
       },
       "creditNote": "Tim Hook uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
       "rateTier": "$0.20 raised (2x credits)",
-      "dec31Safe": true
+      "dec31Safe": true,
+      "verifiedLanguages": [
+        "ar",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "hr",
+        "no",
+        "pl",
+        "tr",
+        "uk",
+        "zh"
+      ]
     },
     {
       "slug": "marcus",
@@ -133,7 +146,19 @@
       },
       "creditNote": "Marcus uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
       "rateTier": "$0.20 raised (2x credits)",
-      "dec31Safe": true
+      "dec31Safe": true,
+      "verifiedLanguages": [
+        "ar",
+        "en",
+        "es",
+        "nl",
+        "no",
+        "pt",
+        "ro",
+        "tr",
+        "uk",
+        "vi"
+      ]
     },
     {
       "slug": "nathan",
@@ -189,7 +214,24 @@
       },
       "creditNote": "Nathan uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
       "rateTier": "$0.20 raised (2x credits)",
-      "dec31Safe": true
+      "dec31Safe": true,
+      "verifiedLanguages": [
+        "ar",
+        "cs",
+        "de",
+        "en",
+        "hi",
+        "it",
+        "ko",
+        "ms",
+        "no",
+        "pl",
+        "pt",
+        "ru",
+        "tr",
+        "uk",
+        "vi"
+      ]
     },
     {
       "slug": "colby",
@@ -246,7 +288,10 @@
       },
       "creditNote": "Colby uses 2x credits on ElevenLabs, though this can vary by plan. We also earn more when you use this voice.",
       "rateTier": "$0.20 raised (2x credits)",
-      "dec31Safe": true
+      "dec31Safe": true,
+      "verifiedLanguages": [
+        "en"
+      ]
     },
     {
       "slug": "joseph",
@@ -302,7 +347,10 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "en"
+      ]
     },
     {
       "slug": "jake",
@@ -358,7 +406,26 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "ar",
+        "cs",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "no",
+        "pl",
+        "pt",
+        "ru",
+        "ta",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
     },
     {
       "slug": "don",
@@ -410,7 +477,19 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "hi",
+        "nl",
+        "no",
+        "pl",
+        "tr",
+        "uk"
+      ]
     },
     {
       "slug": "miles",
@@ -462,7 +541,28 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "ar",
+        "cs",
+        "de",
+        "el",
+        "en",
+        "es",
+        "hi",
+        "hr",
+        "id",
+        "it",
+        "ko",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
     },
     {
       "slug": "logan",
@@ -514,7 +614,22 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "ar",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "hr",
+        "ms",
+        "no",
+        "pl",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
     },
     {
       "slug": "nolan",
@@ -566,7 +681,30 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "hr",
+        "id",
+        "it",
+        "ko",
+        "nl",
+        "no",
+        "pl",
+        "ro",
+        "ru",
+        "ta",
+        "tr",
+        "uk",
+        "vi"
+      ]
     },
     {
       "slug": "revenant",
@@ -618,7 +756,10 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "en"
+      ]
     },
     {
       "slug": "dean",
@@ -672,7 +813,26 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "ar",
+        "cs",
+        "de",
+        "en",
+        "es",
+        "hi",
+        "hr",
+        "ko",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "ro",
+        "ru",
+        "tr",
+        "uk",
+        "vi"
+      ]
     },
     {
       "slug": "wesley",
@@ -724,7 +884,28 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "ar",
+        "cs",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "hr",
+        "id",
+        "it",
+        "ko",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "tr",
+        "uk",
+        "vi"
+      ]
     },
     {
       "slug": "aries",
@@ -778,7 +959,24 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "cs",
+        "de",
+        "el",
+        "en",
+        "es",
+        "hi",
+        "it",
+        "ko",
+        "no",
+        "pl",
+        "pt",
+        "sv",
+        "tr",
+        "uk",
+        "vi"
+      ]
     },
     {
       "slug": "seth",
@@ -831,7 +1029,28 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "ar",
+        "cs",
+        "da",
+        "el",
+        "en",
+        "es",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ko",
+        "no",
+        "pt",
+        "ro",
+        "sv",
+        "tr",
+        "uk",
+        "vi"
+      ]
     },
     {
       "slug": "summer",
@@ -883,7 +1102,22 @@
       },
       "rateTier": "1x standard",
       "dec31Safe": true,
-      "creditNote": null
+      "creditNote": null,
+      "verifiedLanguages": [
+        "ar",
+        "el",
+        "en",
+        "es",
+        "hi",
+        "id",
+        "it",
+        "ko",
+        "ms",
+        "pt",
+        "ro",
+        "sv",
+        "vi"
+      ]
     }
   ],
   "retiringVoices": [

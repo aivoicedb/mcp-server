@@ -12,6 +12,7 @@ import {
 } from './data.mjs';
 import { matchVoices, scanTextForDeprecatedVoiceIds } from './scanner.mjs';
 import { planVoice, planInput, plannerName, plannerDescription } from './planner.mjs';
+import { routeVoice, SUPPORTED_USE_CASES, SUPPORTED_PLATFORMS, SUPPORTED_TIERS } from './router.mjs';
 
 export const SERVER_INFO = {
   name: 'aivoicedb-mcp-server',
@@ -20,6 +21,22 @@ export const SERVER_INFO = {
 
 export const TOOLS = [
   { name: plannerName, description: plannerDescription, inputSchema: planInput },
+  {
+    name: 'route_voice',
+    description:
+      'Deterministic DNS-style voice router matching GET https://aivoicedb.com/api/route. Pass a canonical use_case plus optional platform, tier (1x/2x/any), language ISO code, and max_wpm to receive a Dec 31 safe primary voice, alternatives, official Infinity fallback, and ready-to-paste platform snippet.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        use_case: { type: 'string', enum: [...SUPPORTED_USE_CASES] },
+        platform: { type: 'string', enum: [...SUPPORTED_PLATFORMS] },
+        tier: { type: 'string', enum: [...SUPPORTED_TIERS] },
+        language: { type: 'string', description: 'Optional 2 or 3 letter ISO language code (for example en, es, fr).' },
+        max_wpm: { type: 'number', description: 'Optional maximum measured WPM (60-350).' },
+      },
+      required: ['use_case'],
+    },
+  },
   {
     name: 'match_voices',
     description:
@@ -138,6 +155,10 @@ function serializeVoice(v) {
 
 export function executeTool(name, args = {}) {
   if (name === plannerName) return planVoice(args);
+  if (name === 'route_voice') {
+    const res = routeVoice(args);
+    return res.ok ? res.payload : { error: res.error, ...res.details };
+  }
 
   if (name === 'match_voices') {
     const brief = typeof args.use_case === 'string' ? args.use_case.trim() : '';
