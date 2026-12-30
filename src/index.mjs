@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Standalone offline stdio entrypoint for the AIVoiceDB MCP Server.
  * Zero external dependencies, zero API keys, zero network calls.

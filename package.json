@@ -1,11 +1,11 @@
-﻿{
+{
   "name": "aivoicedb-mcp-server",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Zero-key MCP server (v2.0.0, 8 read-only tools including route_voice) for ElevenLabs voice casting, WPM timing, and Dec 31, 2026 voice ID migration scanning. Runs offline via stdio or remotely at https://aivoicedb.com/mcp.",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "aivoicedb-mcp-server": "./src/index.mjs"
+    "aivoicedb-mcp-server": "src/index.mjs"
   },
   "files": [
     "src",
@@ -37,7 +37,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/aivoicedb/mcp-server.git"
+    "url": "git+https://github.com/aivoicedb/mcp-server.git"
   },
   "homepage": "https://aivoicedb.com"
 }
