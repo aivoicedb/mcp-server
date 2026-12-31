@@ -48,6 +48,6 @@ jobs:
             if (byId.get(8).result.structuredContent.official_infinity_replacement.voice_id !== "8dEUmyPMdDdK91vboYih") throw new Error("get_dec31_replacement failed");
             if (byId.get(9).result.structuredContent.words !== 150) throw new Error("estimate_script_duration failed");
             if (byId.get(10).result.structuredContent.candidates[0].voice_id !== "OZ0L6eISlOejga3XjDFt") throw new Error("plan_voice_integration failed");
-            if (byId.get(11).result.structuredContent.primary.slug !== "tim-hook") throw new Error("route_voice failed");
+            if (byId.get(11).result.structuredContent.primary.slug !== "marcus") throw new Error("route_voice failed");
             console.log("DOCKER --network none ALL 8 TOOLS + NEGATIVE CONTROLS PASSED");
           '

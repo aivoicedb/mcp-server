@@ -7,17 +7,18 @@
     "cutoffDate": "2026-12-31",
     "lastVerified": "2026-12-30",
     "officialDefaultsSource": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices",
-    "officialLegacySource": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-legacy-voices"
+    "officialLegacySource": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-legacy-voices",
+    "mappingChecked": "2026-12-16"
   },
   "voices": [
     {
       "slug": "tim-hook",
       "shortName": "Tim Hook",
-      "fullName": "Tim Hook - Viral Energetic Storytelling",
+      "fullName": "Tim Hook - Viral Shorts, Reels & Promo",
       "voiceId": "apOzcbHULxCnvWfHPd41",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=apOzcbHULxCnvWfHPd41",
-      "previewDurationSec": 6.69,
-      "previewTranscript": "I'm Tim, a virally proven content creator's clone voice, now used by over 100 channels worldwide and used by over 50 book authors.",
+      "previewDurationSec": null,
+      "previewTranscript": null,
       "measuredWpm": 215,
       "qualityTier": "HQ",
       "accent": "American",
@@ -55,7 +56,6 @@
         "Creator ad reads and SaaS feature launch clips",
         "Serialized short-form mystery or entertainment recaps",
         "Commercials, product demos and explainer videos",
-        "Upbeat customer support, AI receptionists, virtual assistants and help center guides",
         "Sales calls and customer onboarding"
       ],
       "skipFor": [
@@ -86,16 +86,21 @@
         "tr",
         "uk",
         "zh"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
       "slug": "marcus",
       "shortName": "Marcus",
-      "fullName": "Marcus - Conversational Support Agent",
+      "fullName": "Marcus - Customer Support & Voice Agent",
       "voiceId": "egdQA558M1sKeWXK6DIf",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=egdQA558M1sKeWXK6DIf",
-      "previewDurationSec": 4.36,
-      "previewTranscript": "The greatest enemy of progress is not failure but the comfort of staying the same.",
+      "previewDurationSec": null,
+      "previewTranscript": null,
       "measuredWpm": 206,
       "qualityTier": "HQ",
       "accent": "American",
@@ -158,6 +163,11 @@
         "tr",
         "uk",
         "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -231,6 +241,11 @@
         "tr",
         "uk",
         "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -291,12 +306,17 @@
       "dec31Safe": true,
       "verifiedLanguages": [
         "en"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
       "slug": "joseph",
       "shortName": "Joseph",
-      "fullName": "Joseph - Support Agent & AI Voice Assistant",
+      "fullName": "Joseph - Customer Support Agent",
       "voiceId": "8fcyCHOzlKDlxh1InJSf",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=8fcyCHOzlKDlxh1InJSf",
       "previewDurationSec": 6.77,
@@ -350,6 +370,11 @@
       "creditNote": null,
       "verifiedLanguages": [
         "en"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -425,12 +450,17 @@
         "uk",
         "vi",
         "zh"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
       "slug": "don",
       "shortName": "Don",
-      "fullName": "Don - Social Media & Audiobook Voice",
+      "fullName": "Don - Social Media and Audiobook Voice",
       "voiceId": "8IbUB2LiiCZ85IJAHNnZ",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=8IbUB2LiiCZ85IJAHNnZ",
       "previewDurationSec": 8.18,
@@ -489,12 +519,17 @@
         "pl",
         "tr",
         "uk"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
       "slug": "miles",
       "shortName": "Miles",
-      "fullName": "Miles",
+      "fullName": "Miles - Confident, Upbeat and Smooth",
       "voiceId": "vSjOBQp24DUB2COr2xI9",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=vSjOBQp24DUB2COr2xI9",
       "previewDurationSec": 6.22,
@@ -562,12 +597,171 @@
         "uk",
         "vi",
         "zh"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
+      ]
+    },
+    {
+      "slug": "dean",
+      "shortName": "Dean",
+      "fullName": "Dean - Dark True Crime & Horror Narrator",
+      "voiceId": "5OIl3MClvHTQsNIdLybn",
+      "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=5OIl3MClvHTQsNIdLybn",
+      "previewDurationSec": 6.5,
+      "previewTranscript": "With hundreds of stories told, I've guided listeners through mystery, meaning, and moments that keep people listening.",
+      "measuredWpm": 157,
+      "qualityTier": "Pro",
+      "accent": "American",
+      "gender": "male",
+      "age": "middle_aged",
+      "primaryUseCase": "Dark True Crime, Horror & Suspense Narration",
+      "styleTags": [
+        "low",
+        "raspy",
+        "dark",
+        "gritty",
+        "suspense",
+        "true-crime",
+        "horror",
+        "creepypasta"
+      ],
+      "categories": [
+        "dark",
+        "audiobooks",
+        "documentary"
+      ],
+      "addsCount": 7797,
+      "chars1y": 16697840,
+      "noticePeriodDays": 730,
+      "headline": "Low, raspy baritone (157 WPM) built for dark true crime, horror, and creepypasta",
+      "editorialSummary": "Deliberate 157 WPM gravelly delivery built for dark true crime documentaries, horror narration, creepypasta, and eerie suspense without losing clarity on quiet lines.",
+      "vocalNotes": "Distinct low vocal grit that evokes smoky mystery narration without losing intelligibility on quiet lines.",
+      "bestFor": [
+        "Dark true crime documentaries and cold-case investigations",
+        "Horror narration, creepypasta, and late-night suspense channels",
+        "Detective noir fiction and gritty upgrade for retiring Callum or Brian defaults"
+      ],
+      "skipFor": [
+        "Bright consumer ads, corporate onboarding, or cheerful explainers"
+      ],
+      "recommendedSettings": {
+        "model": "eleven_v4",
+        "stability": 0.58,
+        "similarityBoost": 0.82,
+        "style": 0.28,
+        "speed": 0.95
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null,
+      "verifiedLanguages": [
+        "ar",
+        "cs",
+        "de",
+        "en",
+        "es",
+        "hi",
+        "hr",
+        "ko",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "ro",
+        "ru",
+        "tr",
+        "uk",
+        "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
+      ]
+    },
+    {
+      "slug": "aries",
+      "shortName": "Aries",
+      "fullName": "Aries - Action Movie & Sci-Fi Narrator",
+      "voiceId": "CJgwg9MvsyDQ2txugmDS",
+      "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=CJgwg9MvsyDQ2txugmDS",
+      "previewDurationSec": 6.69,
+      "previewTranscript": "True strength isn't shown by how loud you speak, but by how steady you stand when everything around you tries to shake your ground.",
+      "measuredWpm": 215,
+      "qualityTier": "HQ",
+      "accent": "American",
+      "gender": "male",
+      "age": "young",
+      "primaryUseCase": "AI Movies, Sci-Fi Trailers & Action Narration",
+      "styleTags": [
+        "epic",
+        "action",
+        "scifi",
+        "cinematic",
+        "heroic",
+        "trailers",
+        "steady"
+      ],
+      "categories": [
+        "storytelling",
+        "gaming",
+        "explainers",
+        "documentary"
+      ],
+      "addsCount": 4351,
+      "chars1y": 25606432,
+      "noticePeriodDays": 730,
+      "headline": "Heroic, steady HQ narrator (25.6M chars/yr) for AI movies, trailers, and sci-fi action",
+      "editorialSummary": "Poised, crisp young American male with commanding control at 215 WPM. Built for AI movies, sci-fi trailers, action voice acting, and heroic protagonist narration.",
+      "vocalNotes": "Clean articulation with steady dramatic authority. Cuts cleanly over orchestral and synth trailer scores without shouty distortion.",
+      "bestFor": [
+        "AI movies, sci-fi short films, and cinematic action trailers",
+        "Heroic protagonist voice acting and game campaign openers",
+        "Stoic philosophy essays and dramatic motivational edits"
+      ],
+      "skipFor": [
+        "Slapstick comedy or quiet whispering ASMR"
+      ],
+      "recommendedSettings": {
+        "model": "eleven_v4",
+        "stability": 0.55,
+        "similarityBoost": 0.8,
+        "style": 0.22,
+        "speed": 0.98
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null,
+      "verifiedLanguages": [
+        "cs",
+        "de",
+        "el",
+        "en",
+        "es",
+        "hi",
+        "it",
+        "ko",
+        "no",
+        "pl",
+        "pt",
+        "sv",
+        "tr",
+        "uk",
+        "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
       "slug": "logan",
       "shortName": "Logan",
-      "fullName": "Logan - Young Storyteller",
+      "fullName": "Logan - Genuine, Steady, and Deep",
       "voiceId": "jD4PjnscE4XmlzgsuqY0",
       "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=jD4PjnscE4XmlzgsuqY0",
       "previewDurationSec": 6.09,
@@ -629,6 +823,90 @@
         "uk",
         "vi",
         "zh"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
+      ]
+    },
+    {
+      "slug": "seth",
+      "shortName": "Seth",
+      "fullName": "Seth - Persuasive Documentary Narrator",
+      "voiceId": "vubqaTMOTgKEEb0c70n1",
+      "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=vubqaTMOTgKEEb0c70n1",
+      "previewDurationSec": 6.09,
+      "previewTranscript": "If confidence doesn't need volume to be felt, what does that say about the way influence actually works?",
+      "measuredWpm": 177,
+      "qualityTier": "HQ",
+      "accent": "American",
+      "gender": "male",
+      "age": "middle_aged",
+      "primaryUseCase": "Documentaries, History & Business Explainers",
+      "styleTags": [
+        "deep",
+        "sharp",
+        "persuasive",
+        "documentary",
+        "history",
+        "executive",
+        "authoritative"
+      ],
+      "categories": [
+        "documentary",
+        "explainers",
+        "commercial"
+      ],
+      "addsCount": 1709,
+      "chars1y": 3367465,
+      "noticePeriodDays": 730,
+      "headline": "Sharp, persuasive documentary narrator for history essays and business explainers",
+      "editorialSummary": "Composed, persuasive middle-aged American male at 177 WPM. Built for documentaries, history channels, investigative essays, and business or finance explainers.",
+      "vocalNotes": "Surgical consonant precision paired with low vocal weight. Commands attention across 20-minute documentary arcs without raising volume.",
+      "bestFor": [
+        "History documentaries, investigative essays, and mini-docs",
+        "Business, finance, and geopolitics explainer channels",
+        "B2B executive decks, VSLs, and authoritative training narration"
+      ],
+      "skipFor": [
+        "Youthful TikTok slang or playful cartoon voices"
+      ],
+      "recommendedSettings": {
+        "model": "eleven_v4",
+        "stability": 0.58,
+        "similarityBoost": 0.82,
+        "style": 0.2,
+        "speed": 0.98
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null,
+      "verifiedLanguages": [
+        "ar",
+        "cs",
+        "da",
+        "el",
+        "en",
+        "es",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ko",
+        "no",
+        "pt",
+        "ro",
+        "sv",
+        "tr",
+        "uk",
+        "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -704,6 +982,83 @@
         "tr",
         "uk",
         "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
+      ]
+    },
+    {
+      "slug": "summer",
+      "shortName": "Summer",
+      "fullName": "Summer - Soft Sleep & Whispering ASMR",
+      "voiceId": "AKwz5NMYNqYa2epAwn6M",
+      "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=AKwz5NMYNqYa2epAwn6M",
+      "previewDurationSec": 10.06,
+      "previewTranscript": "My only wish is for you to feel comfort and for all of your stress to blow away with the wind.",
+      "measuredWpm": 125,
+      "qualityTier": "Pro",
+      "accent": "American",
+      "gender": "female",
+      "age": "young",
+      "primaryUseCase": "Sleep Stories, Whispering ASMR & Guided Meditation",
+      "styleTags": [
+        "whisper",
+        "asmr",
+        "sleep",
+        "soothing",
+        "calm",
+        "intimate",
+        "meditation"
+      ],
+      "categories": [
+        "asmr",
+        "storytelling"
+      ],
+      "addsCount": 1964,
+      "chars1y": 1219547,
+      "noticePeriodDays": 730,
+      "headline": "Soft female whisper voice (125 WPM) for sleep stories, ASMR, and guided meditation",
+      "editorialSummary": "Genuine intimate whisper register at 125 WPM, with unhurried breaths and soft consonants tailored for sleep stories, whispering ASMR, guided meditation, and gentle storytelling.",
+      "vocalNotes": "True whispered phonation rather than just quiet speaking. Keeps gentle, even proximity without sharp mouth clicks.",
+      "bestFor": [
+        "Sleep stories, bedtime podcasts, and guided meditation apps",
+        "Whispering ASMR relaxation channels and calming affirmations",
+        "Gentle late-night storytelling and soft atmospheric intros"
+      ],
+      "skipFor": [
+        "Phone support agents, loud ads, or fast-paced explainers"
+      ],
+      "recommendedSettings": {
+        "model": "eleven_v4",
+        "stability": 0.65,
+        "similarityBoost": 0.85,
+        "style": 0.15,
+        "speed": 0.92
+      },
+      "rateTier": "1x standard",
+      "dec31Safe": true,
+      "creditNote": null,
+      "verifiedLanguages": [
+        "ar",
+        "el",
+        "en",
+        "es",
+        "hi",
+        "id",
+        "it",
+        "ko",
+        "ms",
+        "pt",
+        "ro",
+        "sv",
+        "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -759,79 +1114,11 @@
       "creditNote": null,
       "verifiedLanguages": [
         "en"
-      ]
-    },
-    {
-      "slug": "dean",
-      "shortName": "Dean",
-      "fullName": "Dean - Dark True Crime & Horror Narrator",
-      "voiceId": "5OIl3MClvHTQsNIdLybn",
-      "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=5OIl3MClvHTQsNIdLybn",
-      "previewDurationSec": 6.5,
-      "previewTranscript": "With hundreds of stories told, I've guided listeners through mystery, meaning, and moments that keep people listening.",
-      "measuredWpm": 157,
-      "qualityTier": "Pro",
-      "accent": "American",
-      "gender": "male",
-      "age": "middle_aged",
-      "primaryUseCase": "Dark True Crime, Horror & Suspense Narration",
-      "styleTags": [
-        "low",
-        "raspy",
-        "dark",
-        "gritty",
-        "suspense",
-        "true-crime",
-        "horror",
-        "creepypasta"
       ],
-      "categories": [
-        "dark",
-        "audiobooks",
-        "documentary"
-      ],
-      "addsCount": 7797,
-      "chars1y": 16697840,
-      "noticePeriodDays": 730,
-      "headline": "Low, raspy baritone (157 WPM) built for dark true crime, horror, and creepypasta",
-      "editorialSummary": "Deliberate 157 WPM gravelly delivery built for dark true crime documentaries, horror narration, creepypasta, and eerie suspense without losing clarity on quiet lines.",
-      "vocalNotes": "Distinct low vocal grit that evokes smoky mystery narration without losing intelligibility on quiet lines.",
-      "bestFor": [
-        "Dark true crime documentaries and cold-case investigations",
-        "Horror narration, creepypasta, and late-night suspense channels",
-        "Detective noir fiction and gritty upgrade for retiring Callum or Brian defaults"
-      ],
-      "skipFor": [
-        "Bright consumer ads, corporate onboarding, or cheerful explainers"
-      ],
-      "recommendedSettings": {
-        "model": "eleven_v4",
-        "stability": 0.58,
-        "similarityBoost": 0.82,
-        "style": 0.28,
-        "speed": 0.95
-      },
-      "rateTier": "1x standard",
-      "dec31Safe": true,
-      "creditNote": null,
-      "verifiedLanguages": [
-        "ar",
-        "cs",
-        "de",
-        "en",
-        "es",
-        "hi",
-        "hr",
-        "ko",
-        "ms",
-        "nl",
-        "no",
-        "pl",
-        "ro",
-        "ru",
-        "tr",
-        "uk",
-        "vi"
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -905,218 +1192,11 @@
         "tr",
         "uk",
         "vi"
-      ]
-    },
-    {
-      "slug": "aries",
-      "shortName": "Aries",
-      "fullName": "Aries - Action Movie & Sci-Fi Narrator",
-      "voiceId": "CJgwg9MvsyDQ2txugmDS",
-      "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=CJgwg9MvsyDQ2txugmDS",
-      "previewDurationSec": 6.69,
-      "previewTranscript": "True strength isn't shown by how loud you speak, but by how steady you stand when everything around you tries to shake your ground.",
-      "measuredWpm": 215,
-      "qualityTier": "HQ",
-      "accent": "American",
-      "gender": "male",
-      "age": "young",
-      "primaryUseCase": "AI Movies, Sci-Fi Trailers & Action Narration",
-      "styleTags": [
-        "epic",
-        "action",
-        "scifi",
-        "cinematic",
-        "heroic",
-        "trailers",
-        "steady"
       ],
-      "categories": [
-        "storytelling",
-        "gaming",
-        "explainers",
-        "documentary"
-      ],
-      "addsCount": 4351,
-      "chars1y": 25606432,
-      "noticePeriodDays": 730,
-      "headline": "Heroic, steady HQ narrator (25.6M chars/yr) for AI movies, trailers, and sci-fi action",
-      "editorialSummary": "Poised, crisp young American male with commanding control at 215 WPM. Built for AI movies, sci-fi trailers, action voice acting, and heroic protagonist narration.",
-      "vocalNotes": "Clean articulation with steady dramatic authority. Cuts cleanly over orchestral and synth trailer scores without shouty distortion.",
-      "bestFor": [
-        "AI movies, sci-fi short films, and cinematic action trailers",
-        "Heroic protagonist voice acting and game campaign openers",
-        "Stoic philosophy essays and dramatic motivational edits"
-      ],
-      "skipFor": [
-        "Slapstick comedy or quiet whispering ASMR"
-      ],
-      "recommendedSettings": {
-        "model": "eleven_v4",
-        "stability": 0.55,
-        "similarityBoost": 0.8,
-        "style": 0.22,
-        "speed": 0.98
-      },
-      "rateTier": "1x standard",
-      "dec31Safe": true,
-      "creditNote": null,
-      "verifiedLanguages": [
-        "cs",
-        "de",
-        "el",
-        "en",
-        "es",
-        "hi",
-        "it",
-        "ko",
-        "no",
-        "pl",
-        "pt",
-        "sv",
-        "tr",
-        "uk",
-        "vi"
-      ]
-    },
-    {
-      "slug": "seth",
-      "shortName": "Seth",
-      "fullName": "Seth - Persuasive Documentary Narrator",
-      "voiceId": "vubqaTMOTgKEEb0c70n1",
-      "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=vubqaTMOTgKEEb0c70n1",
-      "previewDurationSec": 6.09,
-      "previewTranscript": "If confidence doesn't need volume to be felt, what does that say about the way influence actually works?",
-      "measuredWpm": 177,
-      "qualityTier": "HQ",
-      "accent": "American",
-      "gender": "male",
-      "age": "middle_aged",
-      "primaryUseCase": "Documentaries, History & Business Explainers",
-      "styleTags": [
-        "deep",
-        "sharp",
-        "persuasive",
-        "documentary",
-        "history",
-        "executive",
-        "authoritative"
-      ],
-      "categories": [
-        "documentary",
-        "explainers",
-        "commercial"
-      ],
-      "addsCount": 1709,
-      "chars1y": 3367465,
-      "noticePeriodDays": 730,
-      "headline": "Sharp, persuasive documentary narrator for history essays and business explainers",
-      "editorialSummary": "Composed, persuasive middle-aged American male at 177 WPM. Built for documentaries, history channels, investigative essays, and business or finance explainers.",
-      "vocalNotes": "Surgical consonant precision paired with low vocal weight. Commands attention across 20-minute documentary arcs without raising volume.",
-      "bestFor": [
-        "History documentaries, investigative essays, and mini-docs",
-        "Business, finance, and geopolitics explainer channels",
-        "B2B executive decks, VSLs, and authoritative training narration"
-      ],
-      "skipFor": [
-        "Youthful TikTok slang or playful cartoon voices"
-      ],
-      "recommendedSettings": {
-        "model": "eleven_v4",
-        "stability": 0.58,
-        "similarityBoost": 0.82,
-        "style": 0.2,
-        "speed": 0.98
-      },
-      "rateTier": "1x standard",
-      "dec31Safe": true,
-      "creditNote": null,
-      "verifiedLanguages": [
-        "ar",
-        "cs",
-        "da",
-        "el",
-        "en",
-        "es",
-        "hi",
-        "hr",
-        "hu",
-        "id",
-        "it",
-        "ko",
-        "no",
-        "pt",
-        "ro",
-        "sv",
-        "tr",
-        "uk",
-        "vi"
-      ]
-    },
-    {
-      "slug": "summer",
-      "shortName": "Summer",
-      "fullName": "Summer - Soft Sleep & Whispering ASMR",
-      "voiceId": "AKwz5NMYNqYa2epAwn6M",
-      "shareUrl": "https://elevenlabs.io/app/voice-library?voiceId=AKwz5NMYNqYa2epAwn6M",
-      "previewDurationSec": 10.06,
-      "previewTranscript": "My only wish is for you to feel comfort and for all of your stress to blow away with the wind.",
-      "measuredWpm": 125,
-      "qualityTier": "Pro",
-      "accent": "American",
-      "gender": "female",
-      "age": "young",
-      "primaryUseCase": "Sleep Stories, Whispering ASMR & Guided Meditation",
-      "styleTags": [
-        "whisper",
-        "asmr",
-        "sleep",
-        "soothing",
-        "calm",
-        "intimate",
-        "meditation"
-      ],
-      "categories": [
-        "asmr",
-        "storytelling"
-      ],
-      "addsCount": 1964,
-      "chars1y": 1219547,
-      "noticePeriodDays": 730,
-      "headline": "Soft female whisper voice (125 WPM) for sleep stories, ASMR, and guided meditation",
-      "editorialSummary": "Genuine intimate whisper register at 125 WPM, with unhurried breaths and soft consonants tailored for sleep stories, whispering ASMR, guided meditation, and gentle storytelling.",
-      "vocalNotes": "True whispered phonation rather than just quiet speaking. Keeps gentle, even proximity without sharp mouth clicks.",
-      "bestFor": [
-        "Sleep stories, bedtime podcasts, and guided meditation apps",
-        "Whispering ASMR relaxation channels and calming affirmations",
-        "Gentle late-night storytelling and soft atmospheric intros"
-      ],
-      "skipFor": [
-        "Phone support agents, loud ads, or fast-paced explainers"
-      ],
-      "recommendedSettings": {
-        "model": "eleven_v4",
-        "stability": 0.65,
-        "similarityBoost": 0.85,
-        "style": 0.15,
-        "speed": 0.92
-      },
-      "rateTier": "1x standard",
-      "dec31Safe": true,
-      "creditNote": null,
-      "verifiedLanguages": [
-        "ar",
-        "el",
-        "en",
-        "es",
-        "hi",
-        "id",
-        "it",
-        "ko",
-        "ms",
-        "pt",
-        "ro",
-        "sv",
-        "vi"
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     }
   ],
@@ -1285,11 +1365,11 @@
       },
       "recommendedUpgradeSlugs": [
         "marcus",
-        "tim-hook",
+        "joseph",
         "colby"
       ],
       "migrationNotes": "Eric is heavily embedded in Vapi, Retell, and Twilio starter kits. Eddie is the official Infinity swap.",
-      "honestFitNote": "Try Marcus for a clear service call, Tim Hook for a more upbeat welcome or Colby for a slower, Southern read. Verify digits and names on a test line."
+      "honestFitNote": "Try Marcus for a clear service call, Joseph for a steadier read on 1x credits or Colby for a slower, Southern read. Verify digits and names on a test line."
     },
     {
       "slug": "chris",
@@ -1323,7 +1403,7 @@
         "miles"
       ],
       "migrationNotes": "Chris is popular in conversational chatbots and casual explainer scripts. Caleb is the official Infinity replacement.",
-      "honestFitNote": "Audition Marcus for clear explainers and support, Tim Hook for a more upbeat agent, or Miles for smooth conversational storytelling."
+      "honestFitNote": "Audition Marcus for clear explainers and support, Tim Hook for upbeat sales calls, or Miles for smooth conversational storytelling."
     },
     {
       "slug": "bill",
@@ -1560,10 +1640,10 @@
       "recommendedUpgradeSlugs": [
         "summer",
         "marcus",
-        "tim-hook"
+        "joseph"
       ],
       "migrationNotes": "Sarah (EXAVITQu4vr4xnSDxMaL, formerly Bella/Sarah slot) is one of the top 3 most-referenced ElevenLabs voice IDs across n8n, Vapi, and Home Assistant configs. Talia is the official female Infinity replacement.",
-      "honestFitNote": "Talia is the suggested replacement. Compare Summer for a softer delivery, or audition Marcus and Tim Hook if a different voice fits your support line. Both are male voices."
+      "honestFitNote": "Talia is the suggested replacement. Compare Summer for a softer delivery, or audition Marcus and Joseph if a different voice fits your support line. Both are male voices."
     },
     {
       "slug": "jessica",
