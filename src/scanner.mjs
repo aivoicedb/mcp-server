@@ -170,20 +170,23 @@ export function matchVoices(query) {
       if (haystack.includes(tok)) score += 12;
     }
 
+    // Specific high-intent aliases
     if (/\bstory\s?time\b/.test(qText) && /\bstorytime\b/i.test(v.primaryUseCase)) score += 40;
     if (/\b(short|shorts|tiktok|reel|reels|viral|hook)\b/.test(qText)) {
       if (v.slug === 'tim-hook') score += 45;
       if (v.slug === 'marcus' || v.slug === 'miles') score += 25;
     }
-    // Tim Hook is the first support, receptionist, sales and assistant pick, then Marcus, then Colby. Tim is too fast and
-    // bright for IVR menus and upset callers, so Marcus leads those, then Colby. Joseph leads only for Twilio, whose
-    // Conversation Relay carries him but not those three, and for briefs that ask for free plan or 1x credit voices.
-    const phone = /\b(vapi|retell|twilio|livekit|pipecat|support|service|customers?|receptionists?|helpdesk|help desk|help cent(?:er|re)s?|callcenter|call center|agents?|assistants?|chatbots?|bots?|phone|ivr|calls?|callers?|complaints?|sales|outbound|inbound|onboarding|hotline|de-?escalat\w*|(?:upset|angry|frustrated) (?:users?|clients?|people)|ghl)\b/.test(qText);
+    // Marcus is the first support, receptionist, assistant and IVR pick, with Joseph as the backup for support work.
+    // Tim Hook leads sales, outbound and onboarding calls. Joseph leads for Twilio, whose Conversation Relay carries
+    // him but not Tim, Marcus or Colby, and for briefs that ask for free plan or 1x credit voices.
+    const phone = /\b(vapi|retell|twilio|livekit|pipecat|support|service|customers?|receptionists?|helpdesk|help desk|help cent(?:er|re)s?|callcenter|call center|agents?|assistants?|chatbots?|bots?|phone|ivr|calls?|callers?|complaints?|sales|outbound|inbound|onboarding|hotline|front desk|cold call\w*|lead gen\w*|telemarket\w*|de-?escalat\w*|(?:upset|angry|frustrated) (?:users?|clients?|people)|ghl)\b/.test(qText);
     const ivr = /\b(ivr|phone menus?|phone trees?)\b/.test(qText);
     const calm = ivr || /\b(calm|soothing|gentle|patient|steady|serious|upset|angry|frustrated|complaints?|sensitive|de-?escalat\w*|crisis|emergency|hospice|funeral)\b/.test(qText);
     const twilio = /\b(twilio|conversation\s?relay)\b/.test(qText);
     const standardRate = /\b(free (?:(?:elevenlabs|11labs) )?(?:tier|plan|users?|accounts?)|1x|(?:no|without) custom rates?|standard (?:rate|credits?))\b/.test(qText);
     const southern = /\bsouthern\b/.test(qText);
+    const supportDesk = /\b(support|service|receptionists?|front desk|help ?desk|help cent(?:er|re)s?|call ?center)\b/.test(qText);
+    const timLeads = !supportDesk && /\b(sales|demos?|outbound|onboarding|cold call\w*|lead gen\w*|telemarket\w*)\b/.test(qText);
     const quirky = /\b(quirky|nerdy?|cartoon|funny|comedy)\b/.test(qText);
     const demo = /\b(demos?|commercials?|promos?|ads?|adverts?|launch)\b/.test(qText);
     const energy = /\b(energetic|energy|excited|enthusiastic|lively|cheerful)\b/.test(qText);
@@ -194,11 +197,11 @@ export function matchVoices(query) {
       if (v.slug === 'joseph') score += 260;
       if (['logan', 'wesley', 'miles', 'don'].includes(v.slug)) score += 160;
     } else if (phone && !standardRate) {
-      if (v.slug === 'joseph') score += /\bjoseph\b/.test(qText) ? 400 : -400;
-      if (v.slug === 'marcus') score += calm ? 260 : 200;
-      if (v.slug === 'colby') score += southern ? (calm ? 320 : 160) : calm ? 150 : 70;
+      if (v.slug === 'joseph') score += /\bjoseph\b/.test(qText) ? 600 : ivr || timLeads ? -400 : southern ? 60 : 210;
+      if (v.slug === 'marcus') score += southern || timLeads ? 200 : 340;
+      if (v.slug === 'colby') score += southern ? (calm ? 320 : 220) : timLeads && !calm ? 70 : 150;
       if (v.slug === 'logan') score += 24;
-      if (v.slug === 'tim-hook') score += !lively ? 0 : 290;
+      if (v.slug === 'tim-hook') score += !lively ? 0 : timLeads ? 290 : 40;
     } else if (lively && (demo || energy)) {
       if (v.slug === 'tim-hook') score += 100;
     }
@@ -209,20 +212,26 @@ export function matchVoices(query) {
       if (v.slug === 'marcus') score += 50;
     }
     if (demo && quirky && v.slug === 'nathan') score += 90;
-    if (/\b(pdfs?|documents?|docs|articles?|rss|newsletters?|briefings?|podcasts?|courses?|e-?learning|training|blogs?)\b/.test(qText)) {
+    if (/\b(pdfs?|documents?|docs|articles?|rss|newsletters?|briefings?|courses?|e-?learning|training|blogs?)\b/.test(qText)) {
       if (v.slug === 'marcus') score += 60;
       if (v.slug === 'colby') score += 40;
     }
-    if (/\b(audiobooks?|epub|ebooks?|documentar(y|ies)|history|memoirs?|biograph(y|ies))\b/.test(qText) && !/\b(dark|crime|mystery|thriller|horror|noir|fantasy|sleep|asmr)\b/.test(qText)) {
-      if (v.slug === 'colby') score += 70;
-      if (v.slug === 'seth') score += 62;
+    if (/\b(podcasts?|audiobooks?|epub|ebooks?)\b/.test(qText) && !/\b(dark|crime|mystery|thriller|horror|noir|fantasy|sleep|asmr)\b/.test(qText)) {
+      if (v.slug === 'colby') score += 90;
+      if (v.slug === 'jake') score += 70;
+      if (v.slug === 'logan') score += 50;
+    }
+    if (/\b(documentar(y|ies)|history|memoirs?|biograph(y|ies))\b/.test(qText) && !/\b(dark|crime|mystery|thriller|horror|noir|fantasy|sleep|asmr)\b/.test(qText)) {
+      if (v.slug === 'colby') score += 65;
+      if (v.slug === 'seth') score += 85;
       if (v.slug === 'don') score += 30;
     }
     if (/\b(movies?|films?|trailers?|sci-?fi|action|heroic|protagonist|cinematic)\b/.test(qText)) {
       if (v.slug === 'aries') score += 68;
       if (v.slug === 'jake') score += 48;
     }
-    if (/\b(explainer|news|tech|saas|commercial|faceless)\b/.test(qText) || (tokens.includes('youtube') && !/\bshorts?\b/.test(qText))) {
+    if (/\b(explainer|news|tech|saas|commercial|faceless)\b/.test(qText) ||
+        (tokens.includes('youtube') && !/\bshorts?\b/.test(qText))) {
       if (v.slug === 'marcus') score += 42;
       if (v.slug === 'tim-hook' || v.slug === 'seth' || v.slug === 'don') score += 24;
     }
@@ -240,7 +249,7 @@ export function matchVoices(query) {
       if (v.slug === 'jake') score += 46;
       if (v.slug === 'colby' || v.slug === 'revenant') score += 20;
     }
-    if (/\b(asmr|whisper|sleep|meditation|female)\b/.test(qText) || (/\bcalm\b/.test(qText) && !phone)) {
+    if (/\b(asmr|whisper|sleep|meditation|female|bedtime)\b/.test(qText) || (/\bcalm\b/.test(qText) && !phone)) {
       if (v.slug === 'summer') score += 55;
     }
 

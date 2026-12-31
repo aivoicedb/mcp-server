@@ -80,10 +80,12 @@ test('all 8 tools and both resources execute 100% offline with globalThis.fetch 
       params: { name: 'route_voice', arguments: { use_case: 'support', platform: 'vapi' } },
     });
     assert.equal(routeGood.result.isError, false);
-    assert.equal(routeGood.result.structuredContent.primary.slug, 'tim-hook');
+    assert.equal(routeGood.result.structuredContent.primary.slug, 'marcus');
+    assert.equal(routeGood.result.structuredContent.primary.full_name, 'Marcus - Customer Support & Voice Agent');
+    assert.equal(routeGood.result.structuredContent.alternatives[0].slug, 'joseph');
     assert.equal(routeGood.result.structuredContent.dec_31_safe, true);
     assert.ok(routeGood.result.structuredContent.official_infinity_fallback.voice_id);
-    assert.ok(routeGood.result.structuredContent.snippet.includes('apOzcbHULxCnvWfHPd41'));
+    assert.ok(routeGood.result.structuredContent.snippet.includes('egdQA558M1sKeWXK6DIf'));
 
     const routeTwilio = handleJsonRpcMessage({
       jsonrpc: '2.0',
@@ -123,12 +125,13 @@ test('all 8 tools and both resources execute 100% offline with globalThis.fetch 
     });
     assert.equal(matchGood.result.structuredContent.voices[0].slug, 'tim-hook');
 
-    for (const [useCase, slug] of [['customer support', 'tim-hook'], ['customer service', 'tim-hook'], ['fantasy rpg', 'revenant'], ['southern help desk', 'colby'], ['energetic customer support', 'tim-hook'], ['sales calls', 'tim-hook'], ['product demo', 'tim-hook'], ['support for upset customers', 'marcus'], ['upset callers', 'marcus'], ['customer complaints', 'marcus'], ['ai receptionists', 'tim-hook'], ['product demo call', 'tim-hook'], ['southern sales calls', 'colby'], ['sleep app promo', 'summer'], ['true crime promo', 'dean'], ['quirky commercial', 'nathan'], ['calm customer support', 'marcus'], ['twilio agent', 'joseph'], ['ivr menu', 'marcus'], ['de-escalation', 'marcus'], ['de-escalation for angry users', 'marcus'], ['AI voice agent receptionist for IVR customer support calls', 'marcus'], ['customer service support receptionist agent', 'tim-hook'], ['free ElevenLabs plan support', 'joseph'], ['b2b', 'tim-hook'], ['b2b saas', 'tim-hook'], ['heritage narration', 'colby'], ['serious ivr', 'marcus'], ['free tier support agent', 'joseph'], ['support agent with 1x credits', 'joseph'], ['newsletter to audio', 'marcus'], ['history audiobook', 'colby'], ['horror audiobook', 'dean'], ['game npc dialogue', 'nathan']]) {
+    for (const [useCase, slug] of [['customer support', 'marcus'], ['customer service', 'marcus'], ['fantasy rpg', 'revenant'], ['southern help desk', 'colby'], ['energetic customer support', 'marcus'], ['sales calls', 'tim-hook'], ['product demo', 'tim-hook'], ['support for upset customers', 'marcus'], ['upset callers', 'marcus'], ['customer complaints', 'marcus'], ['ai receptionists', 'marcus'], ['product demo call', 'tim-hook'], ['southern sales calls', 'colby'], ['sleep app promo', 'summer'], ['true crime promo', 'dean'], ['quirky commercial', 'nathan'], ['calm customer support', 'marcus'], ['twilio agent', 'joseph'], ['ivr menu', 'marcus'], ['de-escalation', 'marcus'], ['de-escalation for angry users', 'marcus'], ['AI voice agent receptionist for IVR customer support calls', 'marcus'], ['customer service support receptionist agent', 'marcus'], ['free ElevenLabs plan support', 'joseph'], ['b2b', 'tim-hook'], ['b2b saas', 'tim-hook'], ['heritage narration', 'colby'], ['serious ivr', 'marcus'], ['free tier support agent', 'joseph'], ['support agent with 1x credits', 'joseph'], ['newsletter to audio', 'marcus'], ['history audiobook', 'colby'], ['horror audiobook', 'dean'], ['game npc dialogue', 'nathan']]) {
       const { voices } = handleJsonRpcMessage({
         jsonrpc: '2.0', id: 99, method: 'tools/call', params: { name: 'match_voices', arguments: { use_case: useCase, limit: 3 } },
       }).result.structuredContent;
       assert.equal(voices[0].slug, slug, useCase);
-      if (/calm|upset|complaints|ivr|de-escalation/i.test(useCase)) assert.ok(!voices.some((voice) => ['tim-hook', 'summer', 'joseph'].includes(voice.slug)), useCase);
+      if (/calm|upset|complaints|ivr|de-escalation/i.test(useCase)) assert.ok(!voices.some((voice) => ['tim-hook', 'summer'].includes(voice.slug)), useCase);
+      if (/ivr/i.test(useCase)) assert.ok(!voices.some((voice) => voice.slug === 'joseph'), useCase);
       if (/twilio|free (tier|elevenlabs)|1x/i.test(useCase)) assert.ok(!voices.some((voice) => ['tim-hook', 'marcus', 'colby', 'nathan'].includes(voice.slug)), useCase);
       else assert.notEqual(voices[0].slug, 'joseph', useCase);
       for (const voice of voices) {
@@ -295,6 +298,6 @@ test('stdio child process handles full MCP lifecycle, all 8 tools, unknown tool,
   assert.equal(byId.get(3)?.result?.tools?.length, 8);
   assert.equal(byId.get(4)?.result?.structuredContent?.hits?.[0]?.officialReplacementId, 'OZ0L6eISlOejga3XjDFt');
   assert.equal(byId.get(5)?.error?.code, -32601);
-  assert.equal(byId.get(6)?.result?.structuredContent?.primary?.slug, 'tim-hook');
+  assert.equal(byId.get(6)?.result?.structuredContent?.primary?.slug, 'marcus');
   assert.equal(byId.get(null)?.error?.code, -32700);
 });

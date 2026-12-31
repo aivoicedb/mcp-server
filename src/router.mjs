@@ -40,11 +40,13 @@ const USE_CASE_SET = new Set(SUPPORTED_USE_CASES);
 const PLATFORM_SET = new Set(SUPPORTED_PLATFORMS);
 const TIER_SET = new Set(SUPPORTED_TIERS);
 const PHONE_USE_CASES = new Set(['support', 'receptionist', 'sales', 'ivr']);
+/** Joseph is the standard-credit second pick for these on every platform. */
+const JOSEPH_USE_CASES = new Set(['support', 'receptionist']);
 const EXTRA_CREDIT_SLUGS = new Set(['tim-hook', 'marcus', 'nathan', 'colby']);
 
 const USE_CASE_ROUTES = {
-  support: { order: ['tim-hook', 'marcus', 'colby', 'logan', 'miles'], infinitySlug: 'eric', model: 'eleven_flash_v2_5' },
-  receptionist: { order: ['tim-hook', 'marcus', 'colby', 'logan', 'miles'], infinitySlug: 'eric', model: 'eleven_flash_v2_5' },
+  support: { order: ['marcus', 'joseph', 'colby', 'logan', 'miles'], infinitySlug: 'eric', model: 'eleven_flash_v2_5' },
+  receptionist: { order: ['marcus', 'joseph', 'colby', 'logan', 'miles'], infinitySlug: 'eric', model: 'eleven_flash_v2_5' },
   sales: { order: ['tim-hook', 'marcus', 'colby', 'miles', 'logan'], infinitySlug: 'liam', model: 'eleven_flash_v2_5' },
   ivr: { order: ['marcus', 'colby', 'tim-hook', 'logan', 'seth'], infinitySlug: 'eric', model: 'eleven_flash_v2_5' },
   shorts: { order: ['tim-hook', 'miles', 'marcus', 'nathan', 'aries'], infinitySlug: 'liam', model: 'eleven_v4' },
@@ -56,13 +58,13 @@ const USE_CASE_ROUTES = {
   documentary: { order: ['seth', 'colby', 'don', 'jake', 'logan'], infinitySlug: 'daniel', model: 'eleven_v4' },
   history: { order: ['seth', 'colby', 'don', 'jake', 'aries'], infinitySlug: 'george', model: 'eleven_v4' },
   sleep: { order: ['summer', 'colby', 'don', 'wesley'], infinitySlug: 'sarah', model: 'eleven_v4' },
-  asmr: { order: ['summer', 'don', 'colby'], infinitySlug: 'sarah', model: 'eleven_v4' },
+  asmr: { order: ['summer', 'don', 'colby', 'wesley'], infinitySlug: 'sarah', model: 'eleven_v4' },
   meditation: { order: ['summer', 'colby', 'don', 'wesley'], infinitySlug: 'sarah', model: 'eleven_v4' },
   gaming: { order: ['nathan', 'nolan', 'revenant', 'aries'], infinitySlug: 'harry', model: 'eleven_v4' },
-  cartoon: { order: ['nathan', 'nolan', 'tim-hook'], infinitySlug: 'harry', model: 'eleven_v4' },
+  cartoon: { order: ['nathan', 'nolan', 'revenant', 'tim-hook'], infinitySlug: 'harry', model: 'eleven_v4' },
   npc: { order: ['nathan', 'nolan', 'revenant', 'colby'], infinitySlug: 'harry', model: 'eleven_v4' },
-  audiobook: { order: ['colby', 'don', 'jake', 'seth', 'logan'], infinitySlug: 'roger', model: 'eleven_v4' },
-  podcast: { order: ['marcus', 'miles', 'colby', 'tim-hook', 'logan'], infinitySlug: 'chris', model: 'eleven_v4' },
+  audiobook: { order: ['colby', 'jake', 'logan', 'don', 'seth'], infinitySlug: 'roger', model: 'eleven_v4' },
+  podcast: { order: ['colby', 'jake', 'logan', 'marcus', 'miles'], infinitySlug: 'chris', model: 'eleven_v4' },
 };
 
 function usesExtraCredits(slug) {
@@ -90,6 +92,10 @@ function serializeRouteVoice(v, modelOverride) {
   };
 }
 
+/** Voices Twilio lists for Conversation Relay. Any other voice needs Media Streams. */
+const TWILIO_RELAY_SLUGS = ['joseph', 'logan', 'wesley', 'miles', 'don'];
+const TWILIO_RELAY_IDS = new Set(TWILIO_RELAY_SLUGS.map((s) => VOICE_BY_SLUG.get(s)?.voiceId));
+
 function buildSnippet(platform, voiceId, model, name) {
   switch (platform) {
     case 'vapi':
@@ -113,6 +119,9 @@ function buildSnippet(platform, voiceId, model, name) {
     case 'pipecat':
       return `from pipecat.services.elevenlabs import ElevenLabsTTSService\ntts = ElevenLabsTTSService(api_key=os.environ["ELEVENLABS_API_KEY"], voice_id="${voiceId}", model="${model}")`;
     case 'twilio':
+      if (!TWILIO_RELAY_IDS.has(voiceId)) {
+        return `// ${name} is not in Twilio Conversation Relay. For Media Streams, request 8 kHz mu-law audio:\nPOST https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/stream?output_format=ulaw_8000\n{ "text": "Your script", "model_id": "${model}" }`;
+      }
       return `<Connect><ConversationRelay url="wss://your-server.example/ws" ttsProvider="ElevenLabs" voice="${voiceId}" /></Connect>`;
     case 'n8n':
       return JSON.stringify(
@@ -218,17 +227,10 @@ export function routeVoice(raw = {}) {
 
   let slugs = [...spec.order];
   if (query.platform === 'twilio' && PHONE_USE_CASES.has(query.use_case)) {
-    slugs = [
-      'joseph',
-      'logan',
-      'wesley',
-      'miles',
-      'don',
-      ...slugs.filter((s) => !['joseph', 'logan', 'wesley', 'miles', 'don'].includes(s)),
-    ];
+    slugs = [...TWILIO_RELAY_SLUGS, ...slugs.filter((s) => !TWILIO_RELAY_SLUGS.includes(s))];
   } else if (query.tier === '1x' && PHONE_USE_CASES.has(query.use_case)) {
     // Joseph is the pick for phone work on standard 1x credits.
-    slugs = ['joseph', ...slugs];
+    slugs = ['joseph', ...slugs.filter((s) => s !== 'joseph')];
   }
 
   const allRest = VOICES.map((v) => v.slug).filter((s) => !slugs.includes(s));
@@ -236,8 +238,8 @@ export function routeVoice(raw = {}) {
 
   const filtered = ordered.filter((v) => {
     if (PHONE_USE_CASES.has(query.use_case) && ['summer', 'nathan'].includes(v.slug)) return false;
-    // Joseph is only a pick for phone work on Twilio Conversation Relay or standard 1x credits.
-    if (v.slug === 'joseph' && !(PHONE_USE_CASES.has(query.use_case) && (query.platform === 'twilio' || query.tier === '1x'))) return false;
+    // Joseph backs up Marcus for support and receptionists. For sales and IVR he is only a pick on Twilio or 1x credits.
+    if (v.slug === 'joseph' && !JOSEPH_USE_CASES.has(query.use_case) && !(PHONE_USE_CASES.has(query.use_case) && (query.platform === 'twilio' || query.tier === '1x'))) return false;
     if (query.tier === '1x' && usesExtraCredits(v.slug)) return false;
     if (query.tier === '2x' && !usesExtraCredits(v.slug)) return false;
     if (query.language && !(v.verifiedLanguages ?? ['en']).includes(query.language)) return false;
