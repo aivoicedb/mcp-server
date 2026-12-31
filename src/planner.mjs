@@ -46,7 +46,7 @@ export const planInput = {
 const notices = {
   disclosure: META.disclosure,
   mapping_source: META.officialDefaultsSource,
-  mapping_checked: META.lastVerified,
+  mapping_checked: META.mappingChecked,
   catalog_last_verified: META.lastVerified,
   api_access:
     'Voice Library API use requires a paid ElevenLabs plan. Confirm access, model, and voice in the target workspace. No synthesis or live availability check was performed.',

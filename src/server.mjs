@@ -128,6 +128,16 @@ export const TOOLS = [
   },
 ];
 
+// ElevenLabs docs: "Style and Speed sliders are not available in Eleven v4".
+const publicSettings = (s) =>
+  !/^eleven_v4/.test(s.model)
+    ? { recommended_settings: s }
+    : {
+        recommended_settings: { model: s.model, stability: s.stability, similarityBoost: s.similarityBoost },
+        flash_v2_5_settings: { ...s, model: 'eleven_flash_v2_5' },
+        settings_note: 'Eleven v4 has no style or speed setting. To use them, call Flash v2.5 with flash_v2_5_settings.',
+      };
+
 function serializeVoice(v) {
   return {
     slug: v.slug,
@@ -139,17 +149,21 @@ function serializeVoice(v) {
     preview_audio_url: null,
     measured_wpm: v.measuredWpm,
     quality_tier: v.qualityTier,
+    rate_tier: v.rateTier,
+    dec_31_safe: v.dec31Safe,
     accent: v.accent,
     gender: v.gender,
     primary_use_case: v.primaryUseCase,
     library_adds: v.addsCount,
     annual_characters: v.chars1y,
     credit_note: v.creditNote ?? null,
+    verified_languages: v.verifiedLanguages,
+    fine_tuned_models: v.fineTunedModels,
     headline: v.headline,
     vocal_notes: v.vocalNotes,
     best_for: v.bestFor,
     skip_for: v.skipFor,
-    recommended_settings: v.recommendedSettings,
+    ...publicSettings(v.recommendedSettings),
   };
 }
 

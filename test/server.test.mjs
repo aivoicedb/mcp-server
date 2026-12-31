@@ -46,7 +46,7 @@ test('bundled dataset contains 16 catalog voices and 53 unique migration/legacy 
     'slug', 'shortName', 'fullName', 'voiceId', 'shareUrl', 'previewDurationSec', 'previewTranscript',
     'measuredWpm', 'qualityTier', 'accent', 'gender', 'age', 'primaryUseCase', 'styleTags', 'categories',
     'addsCount', 'chars1y', 'noticePeriodDays', 'verifiedLanguages', 'headline', 'editorialSummary', 'vocalNotes', 'bestFor',
-    'skipFor', 'recommendedSettings', 'creditNote', 'rateTier', 'dec31Safe',
+    'skipFor', 'recommendedSettings', 'creditNote', 'rateTier', 'dec31Safe', 'fineTunedModels',
   ]);
   assert.equal(VOICES.length, 16);
   assert.equal(RETIRING_VOICES.length, 19);

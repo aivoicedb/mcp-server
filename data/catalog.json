@@ -7,7 +7,8 @@
     "cutoffDate": "2026-12-31",
     "lastVerified": "2026-12-30",
     "officialDefaultsSource": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices",
-    "officialLegacySource": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-legacy-voices"
+    "officialLegacySource": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-legacy-voices",
+    "mappingChecked": "2026-12-16"
   },
   "voices": [
     {
@@ -85,6 +86,11 @@
         "tr",
         "uk",
         "zh"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -157,6 +163,11 @@
         "tr",
         "uk",
         "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -230,6 +241,11 @@
         "tr",
         "uk",
         "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -290,6 +306,11 @@
       "dec31Safe": true,
       "verifiedLanguages": [
         "en"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -349,6 +370,11 @@
       "creditNote": null,
       "verifiedLanguages": [
         "en"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -424,6 +450,11 @@
         "uk",
         "vi",
         "zh"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -488,6 +519,11 @@
         "pl",
         "tr",
         "uk"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -561,6 +597,11 @@
         "uk",
         "vi",
         "zh"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -634,6 +675,11 @@
         "tr",
         "uk",
         "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -705,6 +751,11 @@
         "tr",
         "uk",
         "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -772,6 +823,11 @@
         "uk",
         "vi",
         "zh"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -846,6 +902,11 @@
         "tr",
         "uk",
         "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -921,6 +982,11 @@
         "tr",
         "uk",
         "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -988,6 +1054,11 @@
         "ro",
         "sv",
         "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -1043,6 +1114,11 @@
       "creditNote": null,
       "verifiedLanguages": [
         "en"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     },
     {
@@ -1116,6 +1192,11 @@
         "tr",
         "uk",
         "vi"
+      ],
+      "fineTunedModels": [
+        "eleven_v4",
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5"
       ]
     }
   ],
