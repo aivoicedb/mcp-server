@@ -60,7 +60,7 @@ docker run --network none -i --rm aivoicedb-mcp-server
 
 - **16 audited Voice Library profiles:** exact 20-character ElevenLabs voice IDs, measured WPM (125-215 WPM), verified languages, vocal notes, recommended settings, and `best_for` / `skip_for` casting notes.
 - **54 retiring, broken and legacy ElevenLabs voice IDs:**
-  - All 19 Default Voice IDs retiring on December 31, 2026 mapped to replacement IDs. All are the official Infinity voices except Callum's, which is the Voice Library voice with the same name.
+  - All 19 Default voice IDs with a December 31, 2026 expiry date mapped to replacement IDs. All are the official Infinity voices except Callum's, which is the Voice Library voice with the same name.
   - The Callum replacement ID in ElevenLabs' own table (`fs2OqxduwXgp9foh2xjK`), which returns `voice_not_found`.
   - Default Adam (`pNInz6obpgDQGcFmaJgB`) and Default Bella (`hpp4J3VqNfWAUOO0d1Us`), flagged for manual review because ElevenLabs' replacement table omits them.
   - 32 older legacy premade voice IDs (such as Rachel, Josh, Antoni, Domi, Elli, Arnold, Sam) with their observed API routing metadata.
@@ -76,6 +76,10 @@ docker run --network none -i --rm aivoicedb-mcp-server
 - Zero-key Edge Voice Router API: https://aivoicedb.com/api/route?use_case=support&platform=vapi
 - Neutral 129-voice benchmark index: https://aivoicedb.com/benchmark
 - Replace retired voice IDs in a project: `npx aivoicedb-audit migrate .` ([steps](https://aivoicedb.com/migrate))
+- Live status of the Default voices: https://aivoicedb.com/status
+- Fix `voice_not_found` errors: https://aivoicedb.com/voice-not-found
+- What 32 older voice IDs return today: https://aivoicedb.com/legacy-voices
+- Voices by language: https://aivoicedb.com/languages
 - Single-fetch LLM reference: https://aivoicedb.com/llms.txt
 
 ## Architecture

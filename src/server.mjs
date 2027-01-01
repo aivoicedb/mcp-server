@@ -16,7 +16,7 @@ import { routeVoice, SUPPORTED_USE_CASES, SUPPORTED_PLATFORMS, SUPPORTED_TIERS }
 
 export const SERVER_INFO = {
   name: 'aivoicedb-mcp-server',
-  version: '2.0.3',
+  version: '2.0.4',
 };
 
 export const TOOLS = [

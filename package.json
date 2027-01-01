@@ -1,6 +1,6 @@
 {
   "name": "aivoicedb-mcp-server",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "Zero-key MCP server for picking ElevenLabs voices: route a voice by use case, estimate script timing, and find replacements for retired voice IDs. Runs offline over stdio or remotely at https://aivoicedb.com/mcp.",
   "type": "module",
   "license": "MIT",
@@ -39,5 +39,5 @@
     "type": "git",
     "url": "git+https://github.com/aivoicedb/mcp-server.git"
   },
-  "homepage": "https://aivoicedb.com"
+  "homepage": "https://aivoicedb.com/mcp"
 }
